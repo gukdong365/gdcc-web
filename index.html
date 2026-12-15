@@ -596,6 +596,38 @@
       line-height: 1.45;
       color: var(--text-muted);
     }
+    .partner-strip {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .partner-label {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+    .partner-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .partner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--navy);
+      border: 1px solid rgba(217, 155, 38, 0.25);
+    }
     .prog-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -898,6 +930,18 @@
           <div id="quote-date" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">2026년 12월 16일 수요일</div>
           <p id="quote-text" style="margin:0; font-size:1.12rem; line-height:1.7; font-weight:600;">작은 별도 어둠 속에서는 가장 밝게 빛납니다.</p>
           <p id="quote-source" style="margin:10px 0 0; color:var(--text-muted); font-size:0.88rem;">— 국동지역아동센터</p>
+        </div>
+      </div>
+      <div class="partner-strip" aria-label="협력 및 지원 기관">
+        <p class="partner-label">🤝 함께하는 협력 · 지원 기관</p>
+        <div class="partner-badges">
+          <span class="partner-badge">🏛️ 여수시 · 급식관리지원센터</span>
+          <span class="partner-badge">📚 캠코 · 전남 1호 캠코브러리</span>
+          <span class="partner-badge">💛 사랑의열매 전남모금회</span>
+          <span class="partner-badge">🎟️ 복권기금 야간보호사업</span>
+          <span class="partner-badge">🎓 KB국민은행 라스쿨</span>
+          <span class="partner-badge">🎨 CJ도너스캠프</span>
+          <span class="partner-badge">🥁 국립국악원 국악동행</span>
         </div>
       </div>
     </section>
