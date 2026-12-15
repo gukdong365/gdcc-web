@@ -468,17 +468,17 @@
     }
     .memo-card {
       background: #FFFDF5;
-      border: 1px solid #EBD5A7;
-      border-left: 4px solid #D99B26;
+      border: 1px solid #F1DFB6;
+      border-left: 4px solid var(--gold);
       border-radius: 14px;
       padding: 14px 16px;
-      box-shadow: 0 4px 14px rgba(15, 29, 46, 0.06);
+      box-shadow: 0 4px 14px rgba(15, 29, 46, 0.04);
     }
     .memo-msg {
       margin: 0 0 10px;
       font-size: 0.94rem;
       line-height: 1.6;
-      color: #1A2433;
+      color: var(--ink);
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -488,106 +488,11 @@
       align-items: center;
       gap: 8px;
       font-size: 0.8rem;
-      color: #5B6678;
+      color: var(--text-muted);
     }
     .memo-author {
       font-weight: 700;
-      color: #1B365D;
-    }
-    .staff-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    .staff-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-    .staff-badge-top {
-      background: linear-gradient(135deg, #1B365D, #274B7D);
-      color: #FFFDF7;
-      padding: 10px 14px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .staff-lanyard-slot {
-      width: 38px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-    }
-    .staff-org {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #F7D488;
-    }
-    .staff-photo-wrap {
-      padding: 16px 16px 8px;
-      display: flex;
-      justify-content: center;
-      background: linear-gradient(180deg, rgba(255, 253, 247, 0.7), transparent);
-    }
-    .staff-avatar {
-      width: 100%;
-      max-width: 184px;
-      aspect-ratio: 1 / 1;
-      border-radius: 16px;
-      object-fit: cover;
-      background: #FFFDF7;
-      border: 1.5px solid var(--border);
-      box-shadow: 0 6px 16px rgba(15, 29, 46, 0.08);
-    }
-    .staff-info {
-      padding: 8px 16px 18px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex: 1;
-    }
-    .staff-head {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-    .staff-name {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .staff-role {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--gold-soft);
       color: var(--navy);
-    }
-    .staff-duty {
-      margin: 0 0 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-    .staff-bio {
-      margin: 0;
-      font-size: 0.86rem;
-      line-height: 1.55;
-      color: var(--text-muted);
     }
     .prog-card {
       background: var(--bg-card);
@@ -876,7 +781,7 @@
         <div class="card stat-list">
           <div class="stat-box">
             <span class="stat-num">오늘 급식</span>
-            <span class="stat-label">단호박찜 간식 · 돈사태떡찜</span>
+            <span class="stat-label">간식 단호박찜/매실차 · 잡곡밥, 감자애호박국, 돈사태떡찜, 열무나물, 배추김치</span>
           </div>
           <div class="stat-box">
             <span class="stat-num">💛 후원하면 세액공제!</span>
@@ -1117,83 +1022,6 @@
         <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px;"><strong>목 12/17</strong><br>✏️ 우다다 1:1 학습 16:30<br>📚 중등 라스쿨 17:20<br>🎨 모바일페인팅 17:30<br>🔤 중등 영어 19:00</div>
         <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px; grid-column:span 2;"><strong>금 12/18</strong><br>📚 중등 라스쿨 20:00</div>
       </div></section>
-
-    <section class="section" id="teachers">
-      <div class="section-head">
-        <h2>👩‍🏫 함께하는 선생님</h2>
-        <span class="section-sub">아이들과 함께하는 선생님들</span>
-      </div>
-      <div class="staff-grid">
-        <article class="staff-card">
-          <div class="staff-badge-top">
-            <span class="staff-lanyard-slot" aria-hidden="true"></span>
-            <span class="staff-org">국동지역아동센터</span>
-          </div>
-          <div class="staff-photo-wrap">
-            <img class="staff-avatar" src="photos/staff-bori.jpg" alt="김보리 센터장 일러스트">
-          </div>
-          <div class="staff-info">
-            <div class="staff-head">
-              <h3 class="staff-name">김보리</h3>
-              <span class="staff-role">센터장</span>
-            </div>
-            <p class="staff-duty">기관 운영 총괄</p>
-            <p class="staff-bio">아이들의 하루가 안전하고 따뜻하게 채워질 수 있도록 센터 운영과 대외 협력을 총괄합니다.</p>
-          </div>
-        </article>
-        <article class="staff-card">
-          <div class="staff-badge-top">
-            <span class="staff-lanyard-slot" aria-hidden="true"></span>
-            <span class="staff-org">국동지역아동센터</span>
-          </div>
-          <div class="staff-photo-wrap">
-            <img class="staff-avatar" src="photos/staff-jinhwa.jpg" alt="문진화 생활복지사 일러스트">
-          </div>
-          <div class="staff-info">
-            <div class="staff-head">
-              <h3 class="staff-name">문진화</h3>
-              <span class="staff-role">생활복지사</span>
-            </div>
-            <p class="staff-duty">센터 업무 총괄 · 운영 지원</p>
-            <p class="staff-bio">센터장님과 함께 센터 전반의 행정과 실무를 총괄하며 아이들의 일상과 배움을 세심히 살핍니다.</p>
-          </div>
-        </article>
-        <article class="staff-card">
-          <div class="staff-badge-top">
-            <span class="staff-lanyard-slot" aria-hidden="true"></span>
-            <span class="staff-org">국동지역아동센터</span>
-          </div>
-          <div class="staff-photo-wrap">
-            <img class="staff-avatar" src="photos/staff-hyerim.jpg" alt="전혜림 생활복지사 일러스트">
-          </div>
-          <div class="staff-info">
-            <div class="staff-head">
-              <h3 class="staff-name">전혜림</h3>
-              <span class="staff-role">생활복지사</span>
-            </div>
-            <p class="staff-duty">프로그램 기획·운영 · 급식·회계</p>
-            <p class="staff-bio">아이들이 즐거워하는 다채로운 프로그램을 기획·운영하고, 건강한 급식과 투명한 회계를 책임집니다.</p>
-          </div>
-        </article>
-        <article class="staff-card">
-          <div class="staff-badge-top">
-            <span class="staff-lanyard-slot" aria-hidden="true"></span>
-            <span class="staff-org">국동지역아동센터</span>
-          </div>
-          <div class="staff-photo-wrap">
-            <img class="staff-avatar" src="photos/staff-mirim.jpg" alt="유미림 생활복지사 일러스트">
-          </div>
-          <div class="staff-info">
-            <div class="staff-head">
-              <h3 class="staff-name">유미림</h3>
-              <span class="staff-role">생활복지사</span>
-            </div>
-            <p class="staff-duty">유관기관 협력 · 센터 운영 지원</p>
-            <p class="staff-bio">학교와 지역사회 유관기관과의 든든한 연결고리가 되어 센터 안팎의 업무가 매끄럽게 이어지도록 돕습니다.</p>
-          </div>
-        </article>
-      </div>
-    </section>
 
     <section class="section" id="menu">
       <div class="section-head">
