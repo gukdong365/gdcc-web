@@ -838,11 +838,13 @@
       text-decoration: none;
       font-weight: 600;
     }
+      section[id] { scroll-margin-top: 76px; }
+    body { padding-top: 64px; }
   </style>
 </head>
 <body>
   <main class="page">
-    <nav style="position:sticky; top:0; z-index:50; display:flex; gap:8px; overflow-x:auto; padding:10px 4px; margin-bottom:14px; background:rgba(20,24,40,0.92); backdrop-filter:blur(8px); border-radius:14px; scrollbar-width:none;">
+    <nav style="position:fixed; top:8px; left:50%; transform:translateX(-50%); width:min(1060px, calc(100% - 24px)); z-index:999; display:flex; gap:8px; overflow-x:auto; padding:10px 4px; margin-bottom:14px; background:rgba(20,24,40,0.92); backdrop-filter:blur(8px); border-radius:14px; scrollbar-width:none;">
       <a href="#about" style="flex:0 0 auto; padding:7px 14px; border-radius:999px; background:rgba(255,255,255,0.07); color:var(--text); text-decoration:none; font-size:0.9rem; font-weight:600;">센터 소개</a>
       <a href="#notice" style="flex:0 0 auto; padding:7px 14px; border-radius:999px; background:rgba(255,255,255,0.07); color:var(--text); text-decoration:none; font-size:0.9rem; font-weight:600;">공지사항</a>
       <a href="#weekly" style="flex:0 0 auto; padding:7px 14px; border-radius:999px; background:rgba(255,255,255,0.07); color:var(--text); text-decoration:none; font-size:0.9rem; font-weight:600;">이번 주 일정</a>
