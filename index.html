@@ -433,9 +433,35 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow);
       min-width: 0;
+    }
+    .prog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+    .prog-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--ink);
+    }
+    .prog-period {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .prog-desc {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 6px 0 0;
     }
 
     .prog-title {
@@ -845,44 +871,87 @@
     <section class="section" id="programs">
       <div class="section-head">
         <h2>🌟 2026년 주요 프로그램</h2>
-        <span class="section-sub">드라이브 운영 기록 기준</span>
+        <span class="section-sub">아이들의 배움과 성장 이야기</span>
       </div>
-      <div class="prog-grid">
-        <article class="prog-card">
-          <img class="prog-thumb" src="photos/reading.jpg" alt="학습 독서 프로그램" />
-          <h3 class="prog-title">📚 학습 · 디지털 · 경제 교육</h3>
-          <ul class="prog-list">
-            <li>KB라스쿨 중등 4기 · 눈높이 · 영어(정규·자원봉사)</li>
-            <li>우다다 학습(다문화) · AI 리터러시 · 모바일페인팅</li>
-            <li>생활과학교실 · Hi과학교실(단기) · 경제꿈터·경제교실</li>
-          </ul>
+      <div class="filter-bar" role="tablist" aria-label="프로그램 분야 필터">
+        <button class="filter-btn active" type="button" onclick="filterPrograms('all', this)">전체 (12)</button>
+        <button class="filter-btn" type="button" onclick="filterPrograms('edu', this)">📚 학습·디지털</button>
+        <button class="filter-btn" type="button" onclick="filterPrograms('art', this)">🎨 독서·문화예술</button>
+        <button class="filter-btn" type="button" onclick="filterPrograms('camp', this)">🏕️ 체험·캠프</button>
+        <button class="filter-btn" type="button" onclick="filterPrograms('care', this)">🛡️ 보호·자치</button>
+      </div>
+      <div class="prog-grid" id="prog-grid">
+        <article class="prog-card" data-cat="art">
+          <img class="prog-thumb" src="photos/reading.jpg" alt="캠코브러리 독서 프로그램" />
+          <div class="prog-meta"><span class="prog-badge">독서·문화예술</span><span class="prog-period">연중 상시</span></div>
+          <h3 class="prog-title">📖 전남 1호 캠코브러리 독서</h3>
+          <p class="prog-desc">2층 캠코브러리 작은도서관에서 매일 책을 읽고 독후활동을 나누며, 생각의 힘과 어휘력을 자연스럽게 키웁니다.</p>
         </article>
-        <article class="prog-card">
-          <img class="prog-thumb" src="photos/kkumjirak.jpg" alt="정서 문화 예술" />
-          <h3 class="prog-title">🎨 독서 · 정서 · 문화예술</h3>
-          <ul class="prog-list">
-            <li>전남 1호 캠코브러리 독서 프로그램 · 소악기 · 보듬동행합창단</li>
-            <li>토끼쌤의 꼼지락교실 (생태·공예·요리 등 다채로운 체험)</li>
-            <li>찾아가는 국악동행 · 꿈찾기 · 문화다양성 교실(완료)</li>
-          </ul>
+        <article class="prog-card" data-cat="edu">
+          <img class="prog-thumb" src="photos/ailiteracy.jpg" alt="AI 리터러시 교육" />
+          <div class="prog-meta"><span class="prog-badge">학습·디지털</span><span class="prog-period">2026.09 ~ 10</span></div>
+          <h3 class="prog-title">🤖 AI 리터러시 · 모바일페인팅</h3>
+          <p class="prog-desc">디지털 기기와 인공지능을 안전하고 창의적으로 다루는 법을 배우고, 태블릿으로 나만의 그림 작품을 완성합니다.</p>
         </article>
-        <article class="prog-card">
-          <img class="prog-thumb" src="photos/citycamp.jpg" alt="체험 캠프 나들이" />
-          <h3 class="prog-title">🏕️ 체험 · 캠프 · 나들이</h3>
-          <ul class="prog-list">
-            <li>어촌 어린이 도시체험 캠프 · 여름캠프 · 한걸음캠프</li>
-            <li>여수세계섬박람회 체험 · 한마음체육대회</li>
-            <li>뮤지컬·영화 관람 · 스페이스파크·롤러장·볼링장</li>
-          </ul>
+        <article class="prog-card" data-cat="edu">
+          <img class="prog-thumb" src="photos/science.jpg" alt="생활과학교실 실험 수업" />
+          <div class="prog-meta"><span class="prog-badge">학습·디지털</span><span class="prog-period">2026.04 ~ 12</span></div>
+          <h3 class="prog-title">🔬 생활과학교실 &amp; Hi과학교실</h3>
+          <p class="prog-desc">생활 속 과학 원리를 직접 만지고 실험하며 호기심을 키우는 탐구 수업입니다. 단기 Hi과학교실과 함께 진행했습니다.</p>
         </article>
-        <article class="prog-card">
-          <img class="prog-thumb" src="photos/hangul.jpg" alt="보호 급식 안전" />
-          <h3 class="prog-title">🛡️ 보호 · 급식 · 안전 · 자치</h3>
-          <ul class="prog-list">
-            <li>균형 잡힌 일일 급식 및 간식 · 복권기금 야간보호사업</li>
-            <li>아동자치회의 · 아동권리교육 · 찾아가는 폭력예방교육</li>
-            <li>영양·위생교육 · 구강검진 및 건강가꾸기</li>
-          </ul>
+        <article class="prog-card" data-cat="edu">
+          <img class="prog-thumb" src="photos/udada.jpg" alt="우다다 학습 프로그램" />
+          <div class="prog-meta"><span class="prog-badge">학습·디지털</span><span class="prog-period">2026.05 ~ 12</span></div>
+          <h3 class="prog-title">🌏 우다다 학습 &amp; KB라스쿨·눈높이</h3>
+          <p class="prog-desc">다문화 아동 1:1 맞춤 학습(우다다), KB라스쿨 중등 4기 멘토링, 눈높이·영어(정규·자원봉사)로 기초학력을 탄탄히 다집니다.</p>
+        </article>
+        <article class="prog-card" data-cat="art">
+          <img class="prog-thumb" src="photos/choir.jpg" alt="보듬동행 어린이연합합창단 발표회" />
+          <div class="prog-meta"><span class="prog-badge">독서·문화예술</span><span class="prog-period">2026.09 ~ 12</span></div>
+          <h3 class="prog-title">🎶 보듬동행합창단 &amp; 소악기 연주</h3>
+          <p class="prog-desc">친구들과 목소리를 맞추어 무대에 서는 합창단 활동과 소악기 연주를 통해 협동심과 무대 자신감을 기릅니다.</p>
+        </article>
+        <article class="prog-card" data-cat="art">
+          <img class="prog-thumb" src="photos/gugak.jpg" alt="찾아가는 국악동행 발표회" />
+          <div class="prog-meta"><span class="prog-badge">독서·문화예술</span><span class="prog-period">2026.04 ~ 11</span></div>
+          <h3 class="prog-title">🥁 찾아가는 국악동행</h3>
+          <p class="prog-desc">우리 전통 가락과 장단을 직접 연주하고 발표회 무대까지 함께 올리며 우리 문화의 멋을 온몸으로 느꼈습니다.</p>
+        </article>
+        <article class="prog-card" data-cat="art">
+          <img class="prog-thumb" src="photos/chick.jpg" alt="토끼쌤의 꼼지락교실" />
+          <div class="prog-meta"><span class="prog-badge">독서·문화예술</span><span class="prog-period">연중 특별활동</span></div>
+          <h3 class="prog-title">🐰 토끼쌤의 꼼지락교실</h3>
+          <p class="prog-desc">병아리 관찰, 나만의 컵·키캡 만들기, 인절미·가랑드 요리까지 손으로 만들고 오감으로 배우는 인기 체험 시간입니다.</p>
+        </article>
+        <article class="prog-card" data-cat="camp">
+          <img class="prog-thumb" src="photos/citycamp.jpg" alt="어촌 어린이 도시체험 캠프" />
+          <div class="prog-meta"><span class="prog-badge">체험·캠프</span><span class="prog-period">2026.11.24 ~ 26</span></div>
+          <h3 class="prog-title">🏙️ 어촌 어린이 도시체험 캠프</h3>
+          <p class="prog-desc">여수를 떠나 서울·수도권의 다양한 문화·과학·진로 현장을 직접 경험하며 더 넓은 세상을 꿈꾸는 2박 3일 캠프입니다.</p>
+        </article>
+        <article class="prog-card" data-cat="camp">
+          <img class="prog-thumb" src="photos/summercamp.jpg" alt="2026 여름캠프" />
+          <div class="prog-meta"><span class="prog-badge">체험·캠프</span><span class="prog-period">2026.08.10 ~ 12</span></div>
+          <h3 class="prog-title">🌊 2026 여름캠프 &amp; 한마음체육대회</h3>
+          <p class="prog-desc">무더운 여름 물놀이와 야외 바베큐, 지역 아동들이 함께 뛰는 한마음체육대회로 잊지 못할 여름 추억을 만들었습니다.</p>
+        </article>
+        <article class="prog-card" data-cat="camp">
+          <img class="prog-thumb" src="photos/stepcamp.jpg" alt="한걸음캠프" />
+          <div class="prog-meta"><span class="prog-badge">체험·캠프</span><span class="prog-period">2026.10.21 ~ 22</span></div>
+          <h3 class="prog-title">🦖 한걸음캠프 &amp; 여수세계섬박람회</h3>
+          <p class="prog-desc">여수세계섬박람회 관람과 한걸음캠프, 뮤지컬·영화 관람, 스페이스파크 나들이 등 다채로운 현장 체험을 이어갑니다.</p>
+        </article>
+        <article class="prog-card" data-cat="edu">
+          <img class="prog-thumb" src="photos/hangul.jpg" alt="문화다양성 및 진로 경제 교육" />
+          <div class="prog-meta"><span class="prog-badge">학습·디지털</span><span class="prog-period">2026.05 ~ 11</span></div>
+          <h3 class="prog-title">💼 꿈찾기 · 경제교실 · 문화다양성</h3>
+          <p class="prog-desc">찾아가는 꿈찾기·가족플러스 직업체험, 경제꿈터 금융교실, CJ도너스캠프 문화다양성 교실(2026 완료)로 시야를 넓힙니다.</p>
+        </article>
+        <article class="prog-card" data-cat="care">
+          <img class="prog-thumb" src="photos/expo.jpg" alt="보호 급식 자치 활동" />
+          <div class="prog-meta"><span class="prog-badge">보호·자치</span><span class="prog-period">연중 상시</span></div>
+          <h3 class="prog-title">🛡️ 야간보호 · 급식 · 아동자치회의</h3>
+          <p class="prog-desc">복권기금 야간보호사업과 균형 잡힌 급식·간식, 아동자치회의, 아동권리·폭력예방·영양위생교육으로 안전하게 돌봅니다.</p>
         </article>
       </div>
     </section>
@@ -1001,6 +1070,14 @@
       document.getElementById("modal-img").style.display = "none";
       document.getElementById("modal-body").textContent = p.body;
       document.getElementById("post-modal").classList.add("open");
+    }
+
+    function filterPrograms(cat, btn) {
+      document.querySelectorAll('#programs .filter-btn').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#prog-grid .prog-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+      });
     }
 
     function openPhoto(src, title, desc) {
