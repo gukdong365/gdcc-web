@@ -443,6 +443,50 @@
     .gallery-nav.show {
       display: flex;
     }
+    .guestbook-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .guestbook-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .guestbook-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .memo-card {
+      background: #FFFDF5;
+      border: 1px solid #F1DFB6;
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(15, 29, 46, 0.04);
+    }
+    .memo-msg {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .memo-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .memo-author {
+      font-weight: 700;
+      color: var(--navy);
+    }
     .prog-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -983,6 +1027,23 @@
       </div>
     </section>
 
+    <section class="section" id="guestbook">
+      <div class="section-head">
+        <h2>📝 응원 방명록 메모보드</h2>
+        <span class="section-sub">로그인 없이 따뜻한 한마디를 남겨 주세요</span>
+      </div>
+      <div class="guestbook-actions">
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSef62dznW-wMaDx9CUgG07-Opwe7vtXklViuu_pdwIlCAYHGQ/viewform" target="_blank" rel="noopener noreferrer">✍️ 응원 한마디 남기기</a>
+        <button class="btn btn-outline" type="button" onclick="loadGuestbook(true)">🔄 새 글 불러오기</button>
+      </div>
+      <div class="guestbook-grid" id="guestbook-grid">
+        <div class="memo-card">
+          <p class="memo-msg">천개의 별들이 꿈꾸는 국동지역아동센터 홈페이지 오픈을 축하합니다! 따뜻한 응원 한마디 남겨 주세요 🌟</p>
+          <div class="memo-meta"><span class="memo-author">국동지역아동센터</span><span>2026. 12. 15.</span></div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="location">
       <div class="section-head">
         <h2>📍 오시는 길 · 연락처</h2>
@@ -1201,6 +1262,80 @@
       }
     }
 
+    function parseCsvRows(text) {
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"' && text[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cur);
+            cur = "";
+          } else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && text[i + 1] === '\n') i++;
+            row.push(cur);
+            if (row.some(cell => cell.trim() !== "")) rows.push(row);
+            row = [];
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+      }
+      row.push(cur);
+      if (row.some(cell => cell.trim() !== "")) rows.push(row);
+      return rows;
+    }
+
+    async function loadGuestbook(manual) {
+      const grid = document.getElementById("guestbook-grid");
+      if (!grid) return;
+      const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQnir2uhusfnBUqMk6ilm6oP2VEyBAgVySOuCjOO9UmDR5TFcFTms8vfKPSbjMNMX-a-duScj7b8Pco/pub?output=csv&t=" + Date.now();
+      try {
+        const res = await fetch(csvUrl);
+        if (!res.ok) return;
+        const text = await res.text();
+        const rows = parseCsvRows(text).slice(1).filter(r => (r[2] || "").trim() !== "").reverse();
+        if (!rows.length) return;
+        grid.innerHTML = "";
+        rows.slice(0, 30).forEach(r => {
+          const card = document.createElement("div");
+          card.className = "memo-card";
+          const p = document.createElement("p");
+          p.className = "memo-msg";
+          p.textContent = (r[2] || "").trim();
+          const meta = document.createElement("div");
+          meta.className = "memo-meta";
+          const author = document.createElement("span");
+          author.className = "memo-author";
+          author.textContent = (r[1] || "").trim() || "익명의 별";
+          const date = document.createElement("span");
+          date.textContent = (r[0] || "").split("오")[0].trim();
+          meta.appendChild(author);
+          meta.appendChild(date);
+          card.appendChild(p);
+          card.appendChild(meta);
+          grid.appendChild(card);
+        });
+      } catch (e) {
+        if (manual) showToast("새 글은 gdcc.kr 웹페이지에서 바로 불러옵니다.");
+      }
+    }
+
+    loadGuestbook(false);
     renderGallery();
   </script>
 </body>
