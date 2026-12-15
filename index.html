@@ -1004,25 +1004,12 @@
 
     <section class="section" id="menu">
       <div class="section-head">
-        <h2>🍚 12월 급식 식단표</h2>
-        <span class="section-sub">오후간식 · 저녁 급식</span>
+        <h2>🍚 오늘의 급식</h2>
+        <span class="section-sub">12월 16일 수요일</span>
       </div>
-      <div class="donate-card" style="font-size:0.92rem; line-height:1.7;">
-        <p data-menu-day="14" style="margin:0 0 8px;"><strong>14일(월)</strong> 간식 귤 · 현미밥, 소고기뭇국, 순살찜닭, 유채나물, 깍두기</p>
-        <p data-menu-day="15" style="margin:0 0 8px;"><strong>15일(화)</strong> 간식 프렌치토스트 · 흑미밥, 맑은콩나물국, 삼치엿장조림, 볼어묵볶음, 배추김치</p>
-        <p data-menu-day="16" style="margin:0 0 8px;"><strong>16일(수)</strong> 간식 단호박찜/매실차 · 잡곡밥, 감자애호박국, 돈사태떡찜, 열무나물, 배추김치</p>
-        <p data-menu-day="17" style="margin:0 0 8px;"><strong>17일(목)</strong> 간식 호떡 · 소보로비빔밥, 숭늉, 과일메추리알샐러드, 배추김치</p>
-        <p data-menu-day="18" style="margin:0 0 8px;"><strong>18일(금)</strong> 간식 사과 · 차조밥, 안매운육개장, 햄전, 간장깻잎지, 배추김치</p>
-        <p data-menu-day="19" style="margin:0 0 8px;"><strong>19일(토)</strong> 간식 우유 · 김가루주먹밥, 미소장국, 안매운떡볶이, 배추김치</p>
-        <p data-menu-day="21" style="margin:0 0 8px;"><strong>21일(월)</strong> 간식 키위 · 현미밥, 맑은뭇국, 오징어제육볶음, 상추무침, 배추김치</p>
-        <p data-menu-day="22" style="margin:0 0 8px;"><strong>22일(화)</strong> 간식 팥칼국수 · 흑미밥, 얼갈이된장국, 소불고기당면볶음, 깻순나물, 배추김치</p>
-        <p data-menu-day="23" style="margin:0 0 8px;"><strong>23일(수)</strong> 간식 찐고구마/유자차 · 잡곡밥, 순두부찌개, 달걀장조림, 애호박전, 배추김치</p>
-        <p data-menu-day="24" style="margin:0 0 8px;"><strong>24일(목)</strong> 간식 롤케이크 · 백미밥(소), 숭늉, 크림스프, 함박스테이크, 배추김치</p>
-        <p data-menu-day="26" style="margin:0 0 8px;"><strong>26일(토)</strong> 간식 우유 · 치킨마요덮밥, 유부장국, 쫄면채소무침, 배추김치</p>
-        <p data-menu-day="28" style="margin:0 0 8px;"><strong>28일(월)</strong> 간식 찐밤/우유 · 현미밥, 시래기된장국, 돼지고기단호박찜, 잔멸치볶음, 배추김치</p>
-        <p data-menu-day="29" style="margin:0 0 8px;"><strong>29일(화)</strong> 간식 호빵 · 흑미밥, 김칫국, 고등어카레구이, 감자베이컨볶음, 깍두기</p>
-        <p data-menu-day="30" style="margin:0 0 8px;"><strong>30일(수)</strong> 간식 딸기 · 잡곡밥, 쑥갓어묵국, 순살닭갈비, 콩나물무침, 배추김치</p>
-        <p data-menu-day="31" style="margin:0 0 8px;"><strong>31일(목)</strong> 간식 오렌지 · 마파두부덮밥, 숭늉, 후르츠탕수육, 배추김치</p>
+      <div class="donate-card" style="font-size:0.95rem; line-height:1.8;">
+        <p style="margin:0 0 8px;"><strong>오후간식</strong> 단호박찜 / 매실차</p>
+        <p style="margin:0;"><strong>저녁</strong> 잡곡밥, 감자애호박국, 돈사태떡찜, 열무나물, 배추김치</p>
         <p style="margin:12px 0 0; font-size:0.85rem; color:var(--text-muted);">여수시어린이·사회복지 급식관리지원센터 식단 기준이며, 식자재 수급에 따라 동일 식품군 안에서 변경될 수 있습니다. 알레르기 특이사항은 센터로 알려 주세요.</p>
       </div>
     </section>
@@ -1398,23 +1385,6 @@
 
     loadGuestbook(false);
     renderGallery();
-  </script>
-  <script>
-    (function () {
-      var today = new Date().getDate();
-      var rows = document.querySelectorAll('[data-menu-day]');
-      rows.forEach(function (row) {
-        var day = parseInt(row.getAttribute('data-menu-day'), 10);
-        if (day === today) {
-          row.style.background = 'rgba(255, 213, 79, 0.18)';
-          row.style.borderRadius = '10px';
-          row.style.padding = '8px 10px';
-          row.innerHTML = '<span style="font-weight:700;">오늘 · </span>' + row.innerHTML;
-        } else if (day < today) {
-          row.style.opacity = '0.45';
-        }
-      });
-    })();
   </script>
 </body>
 </html>
