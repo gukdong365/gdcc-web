@@ -468,17 +468,17 @@
     }
     .memo-card {
       background: #FFFDF5;
-      border: 1px solid #F1DFB6;
-      border-left: 4px solid var(--gold);
+      border: 1px solid #EBD5A7;
+      border-left: 4px solid #D99B26;
       border-radius: 14px;
       padding: 14px 16px;
-      box-shadow: 0 4px 14px rgba(15, 29, 46, 0.04);
+      box-shadow: 0 4px 14px rgba(15, 29, 46, 0.06);
     }
     .memo-msg {
       margin: 0 0 10px;
       font-size: 0.94rem;
       line-height: 1.6;
-      color: var(--ink);
+      color: #1A2433;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -488,11 +488,78 @@
       align-items: center;
       gap: 8px;
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: #5B6678;
     }
     .memo-author {
       font-weight: 700;
+      color: #1B365D;
+    }
+    .staff-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 680px) {
+      .staff-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .staff-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+    .staff-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #FFFDF7;
+      border: 1px solid var(--border);
+    }
+    .staff-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .staff-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .staff-name {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .staff-role {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
       color: var(--navy);
+    }
+    .staff-duty {
+      margin: 0 0 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .staff-bio {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text-muted);
     }
     .prog-card {
       background: var(--bg-card);
@@ -1025,31 +1092,56 @@
 
     <section class="section" id="teachers">
       <div class="section-head">
-        <h2>👩‍🏫 선생님 소개</h2>
+        <h2>👩‍🏫 함께하는 선생님</h2>
         <span class="section-sub">아이들과 함께하는 선생님들</span>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px;">
-        <div style="background:linear-gradient(160deg, rgba(255,215,120,0.14), rgba(255,255,255,0.03)); border:1.5px solid var(--gold-soft); border-radius:18px; padding:16px 12px; text-align:center;">
-          <div style="width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:32px;">🌟</div>
-          <strong style="font-size:1.05rem;">김보리</strong><div style="color:var(--gold);font-weight:700;font-size:0.85rem;margin:2px 0 8px;">센터장</div>
-          <p style="margin:0;font-size:0.88rem;color:var(--text-muted);line-height:1.55;">센터의 큰 그림을 그리고 모두가 안심하고 지낼 수 있게 살펴요.</p>
-        </div>
-        <div style="background:rgba(255,255,255,0.03); border:1.5px solid var(--border); border-radius:18px; padding:16px 12px; text-align:center;">
-          <div style="width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:32px;">🧸</div>
-          <strong style="font-size:1.05rem;">문진화</strong><div style="color:var(--gold);font-weight:700;font-size:0.85rem;margin:2px 0 8px;">생활복지사</div>
-          <p style="margin:0;font-size:0.88rem;color:var(--text-muted);line-height:1.55;">센터 구석구석을 챙기는 만능 선생님! 궁금하면 먼저 찾아주세요.</p>
-        </div>
-        <div style="background:rgba(255,255,255,0.03); border:1.5px solid var(--border); border-radius:18px; padding:16px 12px; text-align:center;">
-          <div style="width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:32px;">🍚</div>
-          <strong style="font-size:1.05rem;">전혜림</strong><div style="color:var(--gold);font-weight:700;font-size:0.85rem;margin:2px 0 8px;">생활복지사</div>
-          <p style="margin:0;font-size:0.88rem;color:var(--text-muted);line-height:1.55;">맛있는 급식과 알찬 프로그램을 책임져요. 배도 마음도 든든하게!</p>
-        </div>
-        <div style="background:rgba(255,255,255,0.03); border:1.5px solid var(--border); border-radius:18px; padding:16px 12px; text-align:center;">
-          <div style="width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:32px;">🌈</div>
-          <strong style="font-size:1.05rem;">유미임</strong><div style="color:var(--gold);font-weight:700;font-size:0.85rem;margin:2px 0 8px;">생활복지사</div>
-          <p style="margin:0;font-size:0.88rem;color:var(--text-muted);line-height:1.55;">보이지 않는 곳까지 꼼꼼히 챙겨 센터를 반짝이게 해줘요.</p>
-        </div>
-      </div></section>
+      <div class="staff-grid">
+        <article class="staff-card">
+          <img class="staff-avatar" src="photos/staff-bori.jpg" alt="김보리 센터장 일러스트">
+          <div class="staff-info">
+            <div class="staff-head">
+              <h3 class="staff-name">김보리</h3>
+              <span class="staff-role">센터장</span>
+            </div>
+            <p class="staff-duty">기관 운영 총괄</p>
+            <p class="staff-bio">아이들의 하루가 안전하고 따뜻하게 채워질 수 있도록 센터 운영과 대외 협력을 총괄합니다.</p>
+          </div>
+        </article>
+        <article class="staff-card">
+          <img class="staff-avatar" src="photos/staff-jinhwa.jpg" alt="문진화 생활복지사 일러스트">
+          <div class="staff-info">
+            <div class="staff-head">
+              <h3 class="staff-name">문진화</h3>
+              <span class="staff-role">생활복지사</span>
+            </div>
+            <p class="staff-duty">센터 업무 총괄 · 운영 지원</p>
+            <p class="staff-bio">센터장님과 함께 센터 전반의 행정과 실무를 총괄하며 아이들의 일상과 배움을 세심히 살핍니다.</p>
+          </div>
+        </article>
+        <article class="staff-card">
+          <img class="staff-avatar" src="photos/staff-hyerim.jpg" alt="전혜림 생활복지사 일러스트">
+          <div class="staff-info">
+            <div class="staff-head">
+              <h3 class="staff-name">전혜림</h3>
+              <span class="staff-role">생활복지사</span>
+            </div>
+            <p class="staff-duty">프로그램 기획·운영 · 급식·회계</p>
+            <p class="staff-bio">아이들이 즐거워하는 다채로운 프로그램을 기획·운영하고, 건강한 급식과 투명한 회계를 책임집니다.</p>
+          </div>
+        </article>
+        <article class="staff-card">
+          <img class="staff-avatar" src="photos/staff-mirim.jpg" alt="유미림 생활복지사 일러스트">
+          <div class="staff-info">
+            <div class="staff-head">
+              <h3 class="staff-name">유미림</h3>
+              <span class="staff-role">생활복지사</span>
+            </div>
+            <p class="staff-duty">유관기관 협력 · 센터 운영 지원</p>
+            <p class="staff-bio">학교와 지역사회 유관기관과의 든든한 연결고리가 되어 센터 안팎의 업무가 매끄럽게 이어지도록 돕습니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <section class="section" id="donation-use">
       <div class="section-head">
