@@ -429,6 +429,20 @@
       }
     }
 
+    .gallery-more-wrap {
+      margin-top: 14px;
+      text-align: center;
+    }
+    .gallery-nav {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .gallery-nav.show {
+      display: flex;
+    }
     .prog-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -842,29 +856,18 @@
     <section class="section" id="gallery">
       <div class="section-head">
         <h2>📸 센터 활동 갤러리</h2>
-        <span class="section-sub">2026년 함께한 순간들</span>
+        <span class="section-sub">아이들의 행복한 순간 31장</span>
       </div>
-      <div class="gallery-grid">
-        <button class="gallery-card" type="button" onclick="openPhoto('photos/citycamp.jpg','2026 어촌 어린이 도시체험 캠프','2026. 11. · 수협중앙회 서울·수도권 체험')">
-          <img src="photos/citycamp.jpg" alt="2026 어촌 어린이 도시체험 캠프 단체사진" />
-          <div class="gallery-cap">어촌 어린이 도시체험 캠프<span class="gallery-sub">2026. 11. · 서울·수도권</span></div>
-        </button>
-        <button class="gallery-card" type="button" onclick="openPhoto('photos/hangul.jpg','2026 복권기금 한걸음캠프','2026. 10. · 여수 유월드 체험')">
-          <img src="photos/hangul.jpg" alt="2026 복권기금 한걸음캠프 단체사진" />
-          <div class="gallery-cap">한걸음캠프 나들이<span class="gallery-sub">2026. 10. · 여수 유월드</span></div>
-        </button>
-        <button class="gallery-card" type="button" onclick="openPhoto('photos/reading.jpg','캠코 독서 · 음악 활동','2026. 11. · 센터 내 프로그램')">
-          <img src="photos/reading.jpg" alt="캠코 독서 및 음악 프로그램 활동" />
-          <div class="gallery-cap">독서 · 음악 프로그램<span class="gallery-sub">2026. 11. · 센터 학습실</span></div>
-        </button>
-        <button class="gallery-card" type="button" onclick="openPhoto('photos/kkumjirak.jpg','토끼쌤의 꼼지락교실','2026. 10. · 병아리 관찰 체험')">
-          <img src="photos/kkumjirak.jpg" alt="토끼쌤의 꼼지락교실 병아리 관찰" />
-          <div class="gallery-cap">꼼지락교실 (병아리 관찰)<span class="gallery-sub">2026. 10. · 센터 내 활동</span></div>
-        </button>
-        <button class="gallery-card" type="button" onclick="openPhoto('photos/expo.jpg','여수세계섬박람회 체험','2026. 10. · 현장 체험학습')">
-          <img src="photos/expo.jpg" alt="2026 여수세계섬박람회 체험" />
-          <div class="gallery-cap">여수세계섬박람회 체험<span class="gallery-sub">2026. 10. · 현장 학습</span></div>
-        </button>
+      <div class="filter-bar" role="tablist" aria-label="갤러리 주제 필터">
+        <button class="filter-btn active" type="button" onclick="filterGallery('all', this)">전체 (31)</button>
+        <button class="filter-btn" type="button" onclick="filterGallery('happy', this)">😊 행복한 일상·배움</button>
+        <button class="filter-btn" type="button" onclick="filterGallery('camp', this)">🏕️ 캠프·나들이</button>
+        <button class="filter-btn" type="button" onclick="filterGallery('art', this)">🎶 문화·예술·체험</button>
+        <button class="filter-btn" type="button" onclick="filterGallery('space', this)">🏛️ 센터 공간</button>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="gallery-more-wrap">
+        <button class="btn btn-outline" id="gallery-more-btn" type="button" onclick="toggleGalleryMore()">📸 사진 더보기 (전체 31장)</button>
       </div>
     </section>
 
@@ -1028,6 +1031,11 @@
       <h3 id="modal-title" style="font-family:'Hahmlet',serif; margin:0 0 12px;"></h3>
       <img id="modal-img" src="" alt="" style="display:none; width:100%; border-radius:12px; margin-bottom:12px;" />
       <div id="modal-body" style="font-size:0.94rem; color:var(--text-muted); white-space:pre-line;"></div>
+      <div class="gallery-nav" id="gallery-nav">
+        <button class="btn btn-outline" type="button" onclick="stepPhoto(-1)">‹ 이전 사진</button>
+        <span id="gallery-counter" style="font-size:0.84rem; color:var(--text-muted); font-weight:600;"></span>
+        <button class="btn btn-outline" type="button" onclick="stepPhoto(1)">다음 사진 ›</button>
+      </div>
     </div>
   </div>
 
@@ -1072,6 +1080,105 @@
       document.getElementById("post-modal").classList.add("open");
     }
 
+    const GALLERY_PHOTOS = [
+      { src: "photos/hiscience.jpg", title: "활짝 웃는 Hi과학교실", sub: "2026. 09. · 즐거운 실험 시간", cat: "happy" },
+      { src: "photos/happy-library.jpg", title: "캠코브러리에서 책 읽는 시간", sub: "2층 작은도서관 · 행복한 독서", cat: "happy" },
+      { src: "photos/summer2.jpg", title: "시원한 여름캠프 물놀이", sub: "2026. 08. · 야외 수영장", cat: "camp" },
+      { src: "photos/choir.jpg", title: "보듬동행합창단 발표회", sub: "2026. 12. · 힘찬 무대", cat: "art" },
+      { src: "photos/citycamp.jpg", title: "어촌 어린이 도시체험 캠프", sub: "2026. 11. · 서울·수도권", cat: "camp" },
+      { src: "photos/stepcamp.jpg", title: "한걸음캠프 단체사진", sub: "2026. 10. · 유월드·루지", cat: "camp" },
+      { src: "photos/science.jpg", title: "생활과학교실 탐구 수업", sub: "2026. 07. · 창의 실험", cat: "happy" },
+      { src: "photos/gugak.jpg", title: "찾아가는 국악동행 발표회", sub: "2026. 11. · 전통 가락", cat: "art" },
+      { src: "photos/ailiteracy.jpg", title: "AI 리터러시 디지털 배움", sub: "2026. 10. · 태블릿 수업", cat: "happy" },
+      { src: "photos/sportsday.jpg", title: "신나는 한마음체육대회", sub: "2026. 09. · 지역아동센터 연합", cat: "camp" },
+      { src: "photos/chick.jpg", title: "꼼지락교실 병아리 관찰", sub: "2026. 10. · 생태 체험", cat: "art" },
+      { src: "photos/expo.jpg", title: "여수세계섬박람회 나들이", sub: "2026. 10. · 현장 체험", cat: "camp" },
+      { src: "photos/udada.jpg", title: "우다다 1:1 맞춤 학습", sub: "2026. 09. · 다문화 아동 지원", cat: "happy" },
+      { src: "photos/summercamp.jpg", title: "여름캠프 야외 바베큐", sub: "2026. 08. · 함께 먹는 저녁", cat: "camp" },
+      { src: "photos/roller.jpg", title: "롤러장 & 볼링장 체험", sub: "2026. 01. · 겨울방학 나들이", cat: "camp" },
+      { src: "photos/economy.jpg", title: "찾아가는 경제교실", sub: "2026. 10. · 모둠 경제 활동", cat: "happy" },
+      { src: "photos/diversity.jpg", title: "문화다양성 교실", sub: "2026. 09. · 도서관 모둠 수업", cat: "happy" },
+      { src: "photos/reading2.jpg", title: "즐거운 노래와 독서 활동", sub: "2026. 11. · 센터 내 프로그램", cat: "art" },
+      { src: "photos/reading.jpg", title: "캠코 독서 · 음악 프로그램", sub: "2026. 11. · 센터 학습실", cat: "art" },
+      { src: "photos/kkumjirak.jpg", title: "토끼쌤의 꼼지락교실", sub: "2026. 10. · 센터 내 활동", cat: "art" },
+      { src: "photos/step2.jpg", title: "공룡테마파크 앞 나들이", sub: "2026. 10. · 한걸음캠프", cat: "camp" },
+      { src: "photos/expo2.jpg", title: "바닷속 신비 전시 관람", sub: "2026. 10. · 여수섬박람회", cat: "camp" },
+      { src: "photos/movie1.jpg", title: "함께 본 영화 관람", sub: "2026. 10. · 포가든아일랜드", cat: "art" },
+      { src: "photos/movie2.jpg", title: "극장 나들이 (스파이더맨)", sub: "2026. 09. · 문화 체험", cat: "art" },
+      { src: "photos/hangul.jpg", title: "유월드 체험학습 단체컷", sub: "2026. 10. · 복권기금 캠프", cat: "camp" },
+      { src: "photos/room-library.jpg", title: "2층 캠코브러리 작은도서관", sub: "전남 1호 · 독서 문화 공간", cat: "space" },
+      { src: "photos/room-dining.jpg", title: "2층 식당", sub: "청결한 조리 · 급식 공간", cat: "space" },
+      { src: "photos/room-main.jpg", title: "메인 학습 · 활동실", sub: "넓고 밝은 아치형 공간", cat: "space" },
+      { src: "photos/room-study.jpg", title: "소그룹 학습실", sub: "기초학습 · 멘토링 공간", cat: "space" },
+      { src: "photos/room-counseling.jpg", title: "따뜻한 상담실", sub: "아동 · 학부모 상담", cat: "space" },
+      { src: "photos/room-lounge.jpg", title: "휴식 · 소통 공간", sub: "아늑한 간접조명 인테리어", cat: "space" }
+    ];
+
+    let galleryCat = "all";
+    let galleryExpanded = false;
+    let currentPhotoList = GALLERY_PHOTOS;
+    let currentPhotoIdx = -1;
+
+    function renderGallery() {
+      const grid = document.getElementById("gallery-grid");
+      if (!grid) return;
+      const filtered = GALLERY_PHOTOS.filter(p => galleryCat === "all" || p.cat === galleryCat);
+      currentPhotoList = filtered;
+      const showLimit = galleryExpanded ? filtered.length : 12;
+      const visible = filtered.slice(0, showLimit);
+      grid.innerHTML = visible.map((p, idx) => `
+        <button class="gallery-card" type="button" onclick="openGalleryIndex(${idx})">
+          <img src="${p.src}" alt="${p.title}" loading="lazy" />
+          <div class="gallery-cap">${p.title}<span class="gallery-sub">${p.sub}</span></div>
+        </button>
+      `).join("");
+      const moreBtn = document.getElementById("gallery-more-btn");
+      if (moreBtn) {
+        if (filtered.length <= 12) {
+          moreBtn.style.display = "none";
+        } else {
+          moreBtn.style.display = "inline-flex";
+          moreBtn.textContent = galleryExpanded ? "▲ 사진 접기" : `📸 사진 더보기 (전체 ${filtered.length}장)`;
+        }
+      }
+    }
+
+    function filterGallery(cat, btn) {
+      galleryCat = cat;
+      galleryExpanded = false;
+      document.querySelectorAll('#gallery .filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderGallery();
+    }
+
+    function toggleGalleryMore() {
+      galleryExpanded = !galleryExpanded;
+      renderGallery();
+    }
+
+    function openGalleryIndex(idx) {
+      currentPhotoIdx = idx;
+      const p = currentPhotoList[idx];
+      if (!p) return;
+      document.getElementById("modal-cat").textContent = "활동 갤러리";
+      document.getElementById("modal-date").textContent = p.sub;
+      document.getElementById("modal-title").textContent = p.title;
+      const img = document.getElementById("modal-img");
+      img.src = p.src;
+      img.alt = p.title;
+      img.style.display = "block";
+      document.getElementById("modal-body").textContent = "";
+      document.getElementById("gallery-nav").classList.add("show");
+      document.getElementById("gallery-counter").textContent = `${idx + 1} / ${currentPhotoList.length}`;
+      document.getElementById("post-modal").classList.add("open");
+    }
+
+    function stepPhoto(delta) {
+      if (!currentPhotoList.length || currentPhotoIdx < 0) return;
+      const next = (currentPhotoIdx + delta + currentPhotoList.length) % currentPhotoList.length;
+      openGalleryIndex(next);
+    }
+
     function filterPrograms(cat, btn) {
       document.querySelectorAll('#programs .filter-btn').forEach(p => p.classList.remove('active'));
       if (btn) btn.classList.add('active');
@@ -1081,7 +1188,9 @@
     }
 
     function openPhoto(src, title, desc) {
-      document.getElementById("modal-cat").textContent = "활동 갤러리";
+      currentPhotoIdx = -1;
+      document.getElementById("gallery-nav").classList.remove("show");
+      document.getElementById("modal-cat").textContent = "센터 공간";
       document.getElementById("modal-date").textContent = desc;
       document.getElementById("modal-title").textContent = title;
       const img = document.getElementById("modal-img");
@@ -1095,8 +1204,11 @@
     function closeModal(e) {
       if (!e || e.target.id === "post-modal") {
         document.getElementById("post-modal").classList.remove("open");
+        document.getElementById("gallery-nav").classList.remove("show");
       }
     }
+
+    renderGallery();
   </script>
 </body>
 </html>
