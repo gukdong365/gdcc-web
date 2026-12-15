@@ -468,17 +468,17 @@
     }
     .memo-card {
       background: #FFFDF5;
-      border: 1px solid #F1DFB6;
-      border-left: 4px solid var(--gold);
+      border: 1px solid #EBD5A7;
+      border-left: 4px solid #D99B26;
       border-radius: 14px;
       padding: 14px 16px;
-      box-shadow: 0 4px 14px rgba(15, 29, 46, 0.04);
+      box-shadow: 0 4px 14px rgba(15, 29, 46, 0.06);
     }
     .memo-msg {
       margin: 0 0 10px;
       font-size: 0.94rem;
       line-height: 1.6;
-      color: var(--ink);
+      color: #1A2433;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -488,11 +488,113 @@
       align-items: center;
       gap: 8px;
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: #5B6678;
     }
     .memo-author {
       font-weight: 700;
+      color: #1B365D;
+    }
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 760px) {
+      .staff-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+    .staff-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .staff-badge-top {
+      background: linear-gradient(135deg, #1B365D, #274B7D);
+      color: #FFFDF7;
+      padding: 7px 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .staff-lanyard-slot {
+      width: 28px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .staff-org {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #F7D488;
+    }
+    .staff-photo-wrap {
+      padding: 10px 10px 4px;
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(255, 253, 247, 0.7), transparent);
+    }
+    .staff-avatar {
+      width: 100%;
+      max-width: 120px;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #FFFDF7;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 10px rgba(15, 29, 46, 0.08);
+    }
+    .staff-info {
+      padding: 6px 10px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+    .staff-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 3px;
+    }
+    .staff-name {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .staff-role {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-soft);
       color: var(--navy);
+    }
+    .staff-duty {
+      margin: 0 0 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .staff-bio {
+      margin: 0;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: var(--text-muted);
     }
     .prog-card {
       background: var(--bg-card);
