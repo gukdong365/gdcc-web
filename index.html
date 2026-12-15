@@ -458,6 +458,64 @@
       margin-top: 4px;
     }
 
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      width: 100%;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-cap {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .gallery-sub {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .prog-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
     /* Donation */
     .donate-card {
       background: linear-gradient(135deg, var(--bg-soft) 0%, var(--bg-card) 100%);
@@ -627,8 +685,8 @@
         </div>
         <div class="card stat-list">
           <div class="stat-box">
-            <span class="stat-num">45~51명</span>
-            <span class="stat-label">함께하는 아동</span>
+            <span class="stat-num">49명</span>
+            <span class="stat-label">센터 정원</span>
           </div>
           <div class="stat-box">
             <span class="stat-num">1·2층</span>
@@ -665,7 +723,7 @@
             <p class="progress-name">CJ도너스캠프 문화다양성 교실</p>
             <p class="progress-desc">꿈키움 문화·창작 체험 활동</p>
           </div>
-          <span class="badge">진행 중</span>
+          <span class="badge">완료 (2026)</span>
         </div>
         <div class="progress-item">
           <div>
@@ -676,10 +734,17 @@
         </div>
         <div class="progress-item">
           <div>
-            <p class="progress-name">캠코 독서 · Hi과학교실</p>
-            <p class="progress-desc">독서 지도 및 과학 실험 프로그램</p>
+            <p class="progress-name">캠코 독서 프로그램</p>
+            <p class="progress-desc">독서 지도 및 독후 활동</p>
           </div>
           <span class="badge">진행 중</span>
+        </div>
+        <div class="progress-item">
+          <div>
+            <p class="progress-name">Hi과학교실 (단기 프로그램)</p>
+            <p class="progress-desc">창의 과학 실험 체험</p>
+          </div>
+          <span class="badge">완료 (2026)</span>
         </div>
       </div>
 
@@ -709,13 +774,43 @@
       </div>
     </section>
 
+    <section class="section" id="gallery">
+      <div class="section-head">
+        <h2>📸 센터 활동 갤러리</h2>
+        <span class="section-sub">2026년 함께한 순간들</span>
+      </div>
+      <div class="gallery-grid">
+        <button class="gallery-card" type="button" onclick="openPhoto('photos/citycamp.jpg','2026 어촌 어린이 도시체험 캠프','2026. 11. · 수협중앙회 서울·수도권 체험')">
+          <img src="photos/citycamp.jpg" alt="2026 어촌 어린이 도시체험 캠프 단체사진" />
+          <div class="gallery-cap">어촌 어린이 도시체험 캠프<span class="gallery-sub">2026. 11. · 서울·수도권</span></div>
+        </button>
+        <button class="gallery-card" type="button" onclick="openPhoto('photos/hangul.jpg','2026 복권기금 한걸음캠프','2026. 10. · 여수 유월드 체험')">
+          <img src="photos/hangul.jpg" alt="2026 복권기금 한걸음캠프 단체사진" />
+          <div class="gallery-cap">한걸음캠프 나들이<span class="gallery-sub">2026. 10. · 여수 유월드</span></div>
+        </button>
+        <button class="gallery-card" type="button" onclick="openPhoto('photos/reading.jpg','캠코 독서 · 음악 활동','2026. 11. · 센터 내 프로그램')">
+          <img src="photos/reading.jpg" alt="캠코 독서 및 음악 프로그램 활동" />
+          <div class="gallery-cap">독서 · 음악 프로그램<span class="gallery-sub">2026. 11. · 센터 학습실</span></div>
+        </button>
+        <button class="gallery-card" type="button" onclick="openPhoto('photos/kkumjirak.jpg','토끼쌤의 꼼지락교실','2026. 10. · 병아리 관찰 체험')">
+          <img src="photos/kkumjirak.jpg" alt="토끼쌤의 꼼지락교실 병아리 관찰" />
+          <div class="gallery-cap">꼼지락교실 (병아리 관찰)<span class="gallery-sub">2026. 10. · 센터 내 활동</span></div>
+        </button>
+        <button class="gallery-card" type="button" onclick="openPhoto('photos/expo.jpg','여수세계섬박람회 체험','2026. 10. · 현장 체험학습')">
+          <img src="photos/expo.jpg" alt="2026 여수세계섬박람회 체험" />
+          <div class="gallery-cap">여수세계섬박람회 체험<span class="gallery-sub">2026. 10. · 현장 학습</span></div>
+        </button>
+      </div>
+    </section>
+
     <section class="section" id="programs">
       <div class="section-head">
-        <h2>🌟 주요 프로그램</h2>
-        <span class="section-sub">2026년 운영 기준</span>
+        <h2>🌟 2026년 주요 프로그램</h2>
+        <span class="section-sub">활동 사진과 함께 보기</span>
       </div>
       <div class="prog-grid">
         <article class="prog-card">
+          <img class="prog-thumb" src="photos/reading.jpg" alt="학습 독서 프로그램" />
           <h3 class="prog-title">📚 학습 · 독서 지원</h3>
           <ul class="prog-list">
             <li>KB라스쿨 중등 4기 학습 멘토링</li>
@@ -724,22 +819,25 @@
           </ul>
         </article>
         <article class="prog-card">
+          <img class="prog-thumb" src="photos/citycamp.jpg" alt="문화 예술 체험" />
           <h3 class="prog-title">🎨 문화 · 예술 · 체험</h3>
           <ul class="prog-list">
-            <li>CJ도너스캠프 꿈키움 문화다양성 교실</li>
+            <li>CJ도너스캠프 꿈키움 문화다양성 교실 (2026 완료)</li>
             <li>국악동행 &amp; 찾아가는 꿈찾기</li>
-            <li>어촌 어린이 도시체험캠프</li>
+            <li>어촌 어린이 도시체험캠프 &amp; 여수세계섬박람회</li>
           </ul>
         </article>
         <article class="prog-card">
-          <h3 class="prog-title">🔬 과학 · 진로 탐색</h3>
+          <img class="prog-thumb" src="photos/kkumjirak.jpg" alt="과학 진로 탐색" />
+          <h3 class="prog-title">🔬 과학 · 진로 · 특별활동</h3>
           <ul class="prog-list">
             <li>Hi과학교실 창의 실험 활동</li>
+            <li>토끼쌤의 꼼지락교실(생태·관찰 체험)</li>
             <li>아이들 눈높이 진로·직업체험</li>
-            <li>계절별 특별 문화체험 나들이</li>
           </ul>
         </article>
         <article class="prog-card">
+          <img class="prog-thumb" src="photos/hangul.jpg" alt="보호 급식 정서 돌봄" />
           <h3 class="prog-title">🛡️ 보호 · 급식 · 정서 돌봄</h3>
           <ul class="prog-list">
             <li>균형 잡힌 일일 급식 및 간식 제공</li>
@@ -820,6 +918,7 @@
         <span id="modal-date"></span>
       </div>
       <h3 id="modal-title" style="font-family:'Hahmlet',serif; margin:0 0 12px;"></h3>
+      <img id="modal-img" src="" alt="" style="display:none; width:100%; border-radius:12px; margin-bottom:12px;" />
       <div id="modal-body" style="font-size:0.94rem; color:var(--text-muted); white-space:pre-line;"></div>
     </div>
   </div>
@@ -860,7 +959,20 @@
       document.getElementById("modal-cat").textContent = p.cat;
       document.getElementById("modal-date").textContent = p.date;
       document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-img").style.display = "none";
       document.getElementById("modal-body").textContent = p.body;
+      document.getElementById("post-modal").classList.add("open");
+    }
+
+    function openPhoto(src, title, desc) {
+      document.getElementById("modal-cat").textContent = "활동 갤러리";
+      document.getElementById("modal-date").textContent = desc;
+      document.getElementById("modal-title").textContent = title;
+      const img = document.getElementById("modal-img");
+      img.src = src;
+      img.alt = title;
+      img.style.display = "block";
+      document.getElementById("modal-body").textContent = "";
       document.getElementById("post-modal").classList.add("open");
     }
 
