@@ -419,8 +419,15 @@
     /* Programs */
     .prog-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .prog-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
     }
 
     @media (min-width: 680px) {
@@ -491,7 +498,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 10px;
       box-shadow: var(--shadow);
       min-width: 0;
     }
@@ -593,10 +600,10 @@
 
     .prog-thumb {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
       display: block;
     }
 
@@ -1226,7 +1233,7 @@
       if (!grid) return;
       const filtered = GALLERY_PHOTOS.filter(p => galleryCat === "all" || p.cat === galleryCat);
       currentPhotoList = filtered;
-      const showLimit = galleryExpanded ? filtered.length : 12;
+      const showLimit = galleryExpanded ? filtered.length : 4;
       const visible = filtered.slice(0, showLimit);
       grid.innerHTML = visible.map((p, idx) => `
         <button class="gallery-card" type="button" onclick="openGalleryIndex(${idx})">
