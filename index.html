@@ -1648,8 +1648,8 @@
     renderGallery();
   </script>
 <div id="music-box" style="position:fixed;right:16px;bottom:16px;z-index:999">
-<button type="button" onclick="var f=document.getElementById('music-frame');if(f.style.display=='none'){f.src='https://www.youtube.com/embed/gWnOIAf7MLU?autoplay=1';f.style.display='block';this.textContent='🎵 닫기'}else{f.src='';f.style.display='none';this.textContent='🎵 센터 노래'}" style="background:#1e3a5f;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-size:0.85rem;box-shadow:0 4px 18px rgba(20,30,60,0.18);cursor:pointer">🎵 센터 노래</button>
-<iframe id="music-frame" width="1" height="1" style="display:none;border:0;position:absolute;opacity:0;pointer-events:none" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  <audio id="center-bgm" src="bgm.mp3" loop preload="none"></audio>
+  <button id="music-toggle-btn" type="button" onclick="var a=document.getElementById('center-bgm'),b=this;if(a.paused){a.play().then(function(){b.textContent='⏸️ 노래 끄기';}).catch(function(){});}else{a.pause();b.textContent='🎵 센터 노래';}" style="background:#1e3a5f;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-size:0.85rem;font-weight:700;box-shadow:0 4px 18px rgba(20,30,60,0.22);cursor:pointer">🎵 센터 노래</button>
 </div>
 </body>
 </html>
