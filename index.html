@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>국동지역아동센터</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F4ECDC;
+      --bg-accent: #1E2235;
+      --text: #1E2235;
+      --text-muted: #5A5E72;
+      --gold: #B68A2D;
+      --gold-soft: #E5D4AD;
+      --border: #E8DFCE;
+      --shadow: 0 8px 28px rgba(30, 34, 53, 0.06);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151824;
+        --bg-card: #1E2233;
+        --bg-soft: #262B40;
+        --bg-accent: #2C334D;
+        --text: #F6F2E8;
+        --text-muted: #B8BCCF;
+        --gold: #E0B95A;
+        --gold-soft: #4A4331;
+        --border: #31374F;
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      }
+      .logo-wrap img {
+        filter: invert(1) hue-rotate(180deg) brightness(1.08);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 22px 30px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(circle at 14% 20%, var(--gold) 1.5px, transparent 1.6px),
+        radial-gradient(circle at 86% 18%, var(--gold) 2px, transparent 2.1px),
+        radial-gradient(circle at 22% 78%, var(--gold) 1.2px, transparent 1.3px),
+        radial-gradient(circle at 80% 72%, var(--gold) 1.6px, transparent 1.7px);
+    }
+
+    .logo-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .logo-wrap img {
+      width: min(230px, 64vw);
+      height: auto;
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: "Hahmlet", serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-family: "Hahmlet", serif;
+      font-size: clamp(1.55rem, 4.5vw, 2.2rem);
+      font-weight: 700;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--bg-accent);
+      color: #FAF6EE;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 22px;
+    }
+
+    /* Progress & News Feed */
+    .progress-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .progress-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .progress-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .progress-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin: 0 0 2px;
+    }
+
+    .progress-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .badge {
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-soft);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--bg-accent);
+      color: #FAF6EE;
+      border-color: var(--bg-accent);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .news-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+      font: inherit;
+      transition: transform 0.12s ease;
+    }
+
+    .news-card:active {
+      transform: scale(0.99);
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .news-cat {
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .news-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 6px;
+    }
+
+    .news-excerpt {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--gold-soft);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 30, 0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 22px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      float: right;
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 4px 12px;
+    }
+
+    .section-head h2 {
+      font-family: "Hahmlet", serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .section-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .about-grid {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: "Hahmlet", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Programs */
+    .prog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .prog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .prog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .prog-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prog-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .prog-list li + li {
+      margin-top: 4px;
+    }
+
+    /* Donation */
+    .donate-card {
+      background: linear-gradient(135deg, var(--bg-soft) 0%, var(--bg-card) 100%);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .account-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .account-bank {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .account-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .account-holder {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .copy-btn {
+      background: var(--bg-accent);
+      color: #FAF6EE;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .receipt-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Contact */
+    .info-rows {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .info-rows {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      background: var(--bg-soft);
+      border-radius: 12px;
+      min-width: 0;
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .info-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .edit-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="logo-wrap">
+        <img src="logo.png" alt="국동지역아동센터 로고" />
+      </div>
+      <span class="eyebrow">천개의 별들이 꿈꾸는</span>
+      <h1>국동지역아동센터</h1>
+      <p class="hero-desc">
+        투명한 운영과 따뜻한 돌봄으로 아이들의 미래를 함께하는<br />
+        전남 여수시 아동복지시설입니다.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#donate">💛 후원 안내</a>
+        <a class="btn btn-outline" href="tel:061-643-5553">📞 전화 문의</a>
+        <a class="btn btn-outline" href="#location">📍 오시는 길</a>
+      </div>
+    </header>
+
+    <section class="section" id="about">
+      <div class="section-head">
+        <h2>✨ 센터 소개</h2>
+        <span class="section-sub">고유번호 787-82-00286</span>
+      </div>
+      <div class="about-grid">
+        <div class="card">
+          <p style="margin-top:0;">
+            여수 구봉산 자락에 자리한 <strong>국동지역아동센터</strong>는 방과 후 돌봄이 필요한 지역 아이들이
+            안전하고 따뜻하게 머물며 배우고 성장하는 공간입니다.
+          </p>
+          <p style="margin-bottom:0; color:var(--text-muted); font-size:0.93rem;">
+            여수시 보조금과 전남사회복지공동모금회, 다양한 기업·재단 공모사업을 투명하게 운영하며,
+            아이 한 명 한 명이 저마다의 빛을 내는 ‘보석’으로 자라날 수 있도록 학습·급식·문화체험·정서 돌봄을 함께합니다.
+          </p>
+        </div>
+        <div class="card stat-list">
+          <div class="stat-box">
+            <span class="stat-num">45~51명</span>
+            <span class="stat-label">함께하는 아동</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">1·2층</span>
+            <span class="stat-label">학습실·식당 공간</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">투명 운영</span>
+            <span class="stat-label">지자체·모금회 연계</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">영수증 발행</span>
+            <span class="stat-label">지정기부금 세액공제</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="section-head">
+        <h2>📰 센터 소식 · 프로그램 진행상황</h2>
+        <span class="section-sub">최신 소식</span>
+      </div>
+
+      <div class="progress-list">
+        <div class="progress-item">
+          <div>
+            <p class="progress-name">KB라스쿨 중등 4기</p>
+            <p class="progress-desc">중등 학습 멘토링 및 진로 지원</p>
+          </div>
+          <span class="badge">진행 중</span>
+        </div>
+        <div class="progress-item">
+          <div>
+            <p class="progress-name">CJ도너스캠프 문화다양성 교실</p>
+            <p class="progress-desc">꿈키움 문화·창작 체험 활동</p>
+          </div>
+          <span class="badge">진행 중</span>
+        </div>
+        <div class="progress-item">
+          <div>
+            <p class="progress-name">복권기금 야간보호사업</p>
+            <p class="progress-desc">야간 돌봄·저녁 식사 및 귀가 지도</p>
+          </div>
+          <span class="badge">연중 운영</span>
+        </div>
+        <div class="progress-item">
+          <div>
+            <p class="progress-name">캠코 독서 · Hi과학교실</p>
+            <p class="progress-desc">독서 지도 및 과학 실험 프로그램</p>
+          </div>
+          <span class="badge">진행 중</span>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="소식 분류">
+        <button class="filter-btn active" type="button" onclick="filterNews('전체', this)">전체</button>
+        <button class="filter-btn" type="button" onclick="filterNews('공지', this)">공지</button>
+        <button class="filter-btn" type="button" onclick="filterNews('프로그램', this)">프로그램</button>
+        <button class="filter-btn" type="button" onclick="filterNews('후원·나눔', this)">후원·나눔</button>
+      </div>
+
+      <div class="news-grid" id="news-grid">
+        <button class="news-card" type="button" data-cat="공지" onclick="openPost(0)">
+          <div class="news-meta"><span class="news-cat">공지</span><span>2026. 12. 15.</span></div>
+          <h3 class="news-title">국동지역아동센터 홈페이지 &amp; 블로그 새 단장</h3>
+          <p class="news-excerpt">새 로고 ‘천개의 별들이 꿈꾸는 국동지역아동센터’와 함께 소통 창구를 새롭게 단장했습니다.</p>
+        </button>
+        <button class="news-card" type="button" data-cat="프로그램" onclick="openPost(1)">
+          <div class="news-meta"><span class="news-cat">프로그램</span><span>2026. 12.</span></div>
+          <h3 class="news-title">2026년 학습·문화·돌봄 프로그램 운영 현황</h3>
+          <p class="news-excerpt">KB라스쿨, 문화다양성 교실, 야간보호사업 등 아이들과 함께하는 프로그램을 소개합니다.</p>
+        </button>
+        <button class="news-card" type="button" data-cat="후원·나눔" onclick="openPost(2)">
+          <div class="news-meta"><span class="news-cat">후원·나눔</span><span>2026. 12.</span></div>
+          <h3 class="news-title">따뜻한 연말, 아이들의 별빛을 함께 밝혀 주세요</h3>
+          <p class="news-excerpt">정기·일시 후원 및 물품·재능기부 참여 방법과 기부금 영수증 발행 안내입니다.</p>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="programs">
+      <div class="section-head">
+        <h2>🌟 주요 프로그램</h2>
+        <span class="section-sub">2026년 운영 기준</span>
+      </div>
+      <div class="prog-grid">
+        <article class="prog-card">
+          <h3 class="prog-title">📚 학습 · 독서 지원</h3>
+          <ul class="prog-list">
+            <li>KB라스쿨 중등 4기 학습 멘토링</li>
+            <li>캠코(캠코브러리) 독서 프로그램</li>
+            <li>기초학습 및 일일 숙제 지도</li>
+          </ul>
+        </article>
+        <article class="prog-card">
+          <h3 class="prog-title">🎨 문화 · 예술 · 체험</h3>
+          <ul class="prog-list">
+            <li>CJ도너스캠프 꿈키움 문화다양성 교실</li>
+            <li>국악동행 &amp; 찾아가는 꿈찾기</li>
+            <li>어촌 어린이 도시체험캠프</li>
+          </ul>
+        </article>
+        <article class="prog-card">
+          <h3 class="prog-title">🔬 과학 · 진로 탐색</h3>
+          <ul class="prog-list">
+            <li>Hi과학교실 창의 실험 활동</li>
+            <li>아이들 눈높이 진로·직업체험</li>
+            <li>계절별 특별 문화체험 나들이</li>
+          </ul>
+        </article>
+        <article class="prog-card">
+          <h3 class="prog-title">🛡️ 보호 · 급식 · 정서 돌봄</h3>
+          <ul class="prog-list">
+            <li>균형 잡힌 일일 급식 및 간식 제공</li>
+            <li>복권기금 야간보호사업 운영</li>
+            <li>아동권리·폭력예방교육 및 한걸음캠프</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="donate">
+      <div class="section-head">
+        <h2>💛 후원 · 자원봉사 안내</h2>
+        <span class="section-sub">작은 정성이 큰 별이 됩니다</span>
+      </div>
+      <div class="donate-card">
+        <p style="margin:0; font-size:0.95rem;">
+          정기·일시 후원금과 간식·학용품 물품 후원, 학습·재능기부 자원봉사는 아이들의 방과 후 일상을 지키는 큰 힘이 됩니다.
+        </p>
+
+        <div class="account-box">
+          <div>
+            <span class="account-bank">NH농협은행 후원 계좌 (길게 눌러 복사)</span>
+            <span class="account-num" id="acct-num" style="user-select: all; -webkit-user-select: all;">351-1386-2849-43</span>
+            <div class="account-holder">예금주 : 국동지역아동센터</div>
+          </div>
+        </div>
+
+        <p class="receipt-note">
+          <strong>기부금 영수증 발행 안내:</strong> 후원 후 센터 전화(<strong>061-643-5553</strong>) 또는
+          이메일(<strong>gukdong365@gmail.com</strong>)로 성함·연락처·발급 정보를 알려주시면 연말정산/법인세 공제용 기부금 영수증을 발급해 드립니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="location">
+      <div class="section-head">
+        <h2>📍 오시는 길 · 연락처</h2>
+      </div>
+      <div class="card">
+        <div class="info-rows">
+          <div class="info-item">
+            <span class="info-label">주소</span>
+            <span class="info-val">전남 여수시 구봉산길 11, 1·2층</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">전화 / 팩스</span>
+            <span class="info-val">061-643-5553 / 061-643-5554</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">이메일</span>
+            <span class="info-val">gukdong365@gmail.com</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">네이버 블로그</span>
+            <span class="info-val">blog.naver.com/kkookdong</span>
+          </div>
+        </div>
+
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://map.naver.com/p/search/%EC%A0%84%EB%82%A8%20%EC%97%AC%EC%88%98%EC%8B%9C%20%EA%B5%AC%EB%B4%89%EC%82%B0%EA%B8%B8%2011">🗺️ 네이버 지도로 보기</a>
+          <a class="btn btn-outline" href="https://blog.naver.com/kkookdong">📝 블로그 바로가기</a>
+          <a class="btn btn-outline" href="tel:061-643-5553">📞 전화 문의</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>천개의 별들이 꿈꾸는 국동지역아동센터</div>
+      <div style="margin-top:4px; opacity:0.8;">전남 여수시 구봉산길 11, 1·2층 · 061-643-5553</div>
+    </footer>
+  </main>
+  <div class="modal-backdrop" id="post-modal" onclick="closeModal(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" onclick="closeModal()">닫기</button>
+      <div class="news-meta" style="margin-bottom:8px;">
+        <span class="news-cat" id="modal-cat"></span>
+        <span id="modal-date"></span>
+      </div>
+      <h3 id="modal-title" style="font-family:'Hahmlet',serif; margin:0 0 12px;"></h3>
+      <div id="modal-body" style="font-size:0.94rem; color:var(--text-muted); white-space:pre-line;"></div>
+    </div>
+  </div>
+
+  <script>
+    const POSTS = [
+      {
+        cat: "공지",
+        date: "2026. 12. 15.",
+        title: "국동지역아동센터 홈페이지 & 블로그 새 단장 안내",
+        body: "안녕하세요, 천개의 별들이 꿈꾸는 국동지역아동센터입니다.\n\n학부모님과 후원자분들께서 센터의 소식과 운영 안내를 한눈에 보실 수 있도록 새 로고와 함께 홈페이지와 네이버 블로그(blog.naver.com/kkookdong)를 새롭게 단장했습니다.\n\n앞으로 아이들의 소중한 일상과 프로그램 진행 상황을 꾸준히 나누겠습니다. 따뜻한 관심과 응원 부탁드립니다."
+      },
+      {
+        cat: "프로그램",
+        date: "2026. 12.",
+        title: "2026년 학습·문화·돌봄 프로그램 운영 현황",
+        body: "국동지역아동센터는 45~51명의 아이들이 방과 후 안전하게 배우고 성장할 수 있도록 다양한 지원사업을 운영하고 있습니다.\n\n• 학습·독서: KB라스쿨 중등 4기, 캠코 독서프로그램, 기초학습 지도\n• 문화·체험: CJ도너스캠프 꿈키움 문화다양성 교실, 국악동행, 찾아가는 꿈찾기\n• 과학·돌봄: Hi과학교실, 복권기금 야간보호사업, 균형 잡힌 급·간식 지원\n\n각 프로그램 진행 소식은 이 게시판을 통해 계속 업데이트됩니다."
+      },
+      {
+        cat: "후원·나눔",
+        date: "2026. 12.",
+        title: "따뜻한 연말, 아이들의 별빛을 함께 밝혀 주세요",
+        body: "센터 아이들의 방과 후 배움과 건강한 성장을 위해 정기·일시 후원 및 물품·재능기부 참여를 기다립니다.\n\n• 후원 계좌: NH농협은행 351-1386-2849-43 (예금주: 국동지역아동센터)\n• 기부금 영수증: 061-643-5553 또는 gukdong365@gmail.com 으로 성함·연락처·발급 정보를 보내주시면 연말정산/법인세 공제용 영수증을 발행해 드립니다."
+      }
+    ];
+
+    function filterNews(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".news-card").forEach(card => {
+        card.style.display = (cat === "전체" || card.dataset.cat === cat) ? "" : "none";
+      });
+    }
+
+    function openPost(idx) {
+      const p = POSTS[idx];
+      if (!p) return;
+      document.getElementById("modal-cat").textContent = p.cat;
+      document.getElementById("modal-date").textContent = p.date;
+      document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-body").textContent = p.body;
+      document.getElementById("post-modal").classList.add("open");
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === "post-modal") {
+        document.getElementById("post-modal").classList.remove("open");
+      }
+    }
+  </script>
+</body>
+</html>
