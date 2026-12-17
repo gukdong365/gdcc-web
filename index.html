@@ -495,17 +495,13 @@
       color: #1B365D;
     }
     .staff-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
     }
-    @media (min-width: 760px) {
-      .staff-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
-    }
     .staff-card {
+      flex: 0 0 calc((100% - 10px) / 2 - 0.01px);
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -514,6 +510,14 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+    }
+    @media (min-width: 760px) {
+      .staff-grid {
+        gap: 14px;
+      }
+      .staff-card {
+        flex-basis: calc((100% - 28px) / 3 - 0.01px);
+      }
     }
     .staff-badge-top {
       background: linear-gradient(135deg, #1B365D, #274B7D);
@@ -1088,6 +1092,23 @@
             </div>
             <p class="staff-duty">생활 지도 · 학습 지원 · 환경 돌봄</p>
             <p class="staff-bio">아이들 마음을 세심하게 살피며 학습과 생활을 함께해 주는 다정하고 성실한 선생님입니다.</p>
+          </div>
+        </article>
+        <article class="staff-card">
+          <div class="staff-badge-top">
+            <span class="staff-lanyard-slot" aria-hidden="true"></span>
+            <span class="staff-org">국동지역아동센터</span>
+          </div>
+          <div class="staff-photo-wrap">
+            <img class="staff-avatar" src="photos/staff-jungsu.png" alt="호랑이 쌤 돌봄교사 일러스트">
+          </div>
+          <div class="staff-info">
+            <div class="staff-head">
+              <h3 class="staff-name">호랑이 쌤</h3>
+              <span class="staff-role">돌봄교사</span>
+            </div>
+            <p class="staff-duty">경계선아동 전담</p>
+            <p class="staff-bio">센터 맨 앞자리에서 언제나 아이들을 반겨 주시는 든든한 할아버지 선생님입니다. 경계선아동 한 명 한 명의 곁을 세심하게 살피며 따뜻하게 돌봐 주십니다.</p>
           </div>
         </article>
       </div>
