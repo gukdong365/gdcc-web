@@ -1231,7 +1231,8 @@
 
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;">
             <a class="btn btn-primary" href="tel:0616435553">📞 061-643-5553</a>
-            <a class="btn btn-outline" href="notices/2026-12-18-cook-parttime.pdf" download="국동지역아동센터_급식조리원(단시간)_채용공고.pdf">📄 공고문 PDF 내려받기</a>
+            <a class="btn btn-outline" data-web-only href="notices/2026-12-18-cook-parttime.pdf" download="국동지역아동센터_급식조리원(단시간)_채용공고.pdf">📄 공고문 PDF 내려받기</a>
+            <span data-app-only style="align-self:center; font-size:0.85rem; color:var(--text-muted);">📄 공고문 PDF는 홈페이지 gdcc.kr 에서 내려받으실 수 있습니다.</span>
           </div>
           <p style="margin:12px 0 0; font-size:0.85rem; color:var(--text-muted);">아이들의 저녁 한 끼를 함께 만들어 주실 따뜻한 분을 기다립니다.</p>
         </div>
@@ -1828,5 +1829,14 @@
   <audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
   <button id="music-toggle-btn" type="button" onclick="var a=document.getElementById('bgm');if(a.paused){a.play();this.textContent='⏸ 일시정지';}else{a.pause();this.textContent='🎵 국동 OST';}" style="background:#1e3a5f;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-size:0.85rem;font-weight:700;box-shadow:0 4px 18px rgba(20,30,60,0.22);cursor:pointer">🎵 국동 OST</button>
 </div>
+  <script>
+    // 채용공고 PDF는 홈페이지(gdcc.kr)에서만 내려받을 수 있습니다. 미니앱 화면에서는 안내 문구로 바꿉니다.
+    (function () {
+      var host = location.hostname || "";
+      var onSite = host === "gdcc.kr" || host === "www.gdcc.kr" || host.slice(-10) === ".github.io";
+      var hide = onSite ? "[data-app-only]" : "[data-web-only]";
+      document.querySelectorAll(hide).forEach(function (el) { el.remove(); });
+    })();
+  </script>
 </body>
 </html>
