@@ -1290,18 +1290,201 @@
       </div>
     </section>
 
+    <style>
+      .weekly-row {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .weekly-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 12px 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 148px;
+        box-shadow: 0 4px 16px rgba(30, 34, 53, 0.04);
+        transition: transform 0.16s ease, border-color 0.16s ease;
+      }
+      .weekly-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--gold);
+      }
+      .weekly-card.is-today {
+        border: 1.5px solid var(--gold);
+        box-shadow: 0 8px 22px rgba(182, 138, 45, 0.16);
+      }
+      .weekly-card.is-holiday {
+        background: var(--bg-soft);
+      }
+      .weekly-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      .weekly-day {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        letter-spacing: 0.02em;
+      }
+      .weekly-card.is-today .weekly-day {
+        color: var(--gold);
+      }
+      .weekly-date {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+      .weekly-today-badge {
+        display: none;
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: #fff;
+        background: var(--gold);
+        padding: 2px 6px;
+        border-radius: 999px;
+      }
+      .weekly-card.is-today .weekly-today-badge {
+        display: inline-block;
+      }
+      .weekly-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .weekly-item {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        line-height: 1.35;
+      }
+      .weekly-time {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--gold);
+        font-variant-numeric: tabular-nums;
+      }
+      .weekly-name {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--text);
+        word-break: keep-all;
+      }
+      .weekly-off {
+        margin: auto 0;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        color: var(--text-muted);
+        font-weight: 600;
+        word-break: keep-all;
+      }
+      .weekly-scroll-hint {
+        display: none;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        text-align: right;
+        margin-top: 6px;
+      }
+      @media (max-width: 780px) {
+        .weekly-row {
+          grid-template-columns: none;
+          grid-auto-flow: column;
+          grid-auto-columns: minmax(132px, 1fr);
+          overflow-x: auto;
+          padding-bottom: 6px;
+          scroll-snap-type: x proximity;
+          -webkit-overflow-scrolling: touch;
+        }
+        .weekly-card {
+          scroll-snap-align: start;
+          min-height: 138px;
+          padding: 12px 11px;
+        }
+        .weekly-scroll-hint {
+          display: block;
+        }
+      }
+    </style>
     <section class="section" id="weekly">
       <div class="section-head">
         <h2>이번 주 일정</h2>
         <span class="section-sub">12월 5주차 · 월~금 운영</span>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; font-size:0.92rem; line-height:1.6;">
-        <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px;"><strong>월 12/28</strong><br>🎻 소악기 18:00<br>🔤 영어 수업 18:00</div>
-        <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px;"><strong>화 12/29</strong><br>✏️ 우다다 1:1 학습 16:30<br>👀 눈높이 18:00</div>
-        <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px;"><strong>수 12/30</strong><br>📚 중등 라스쿨 16:00</div>
-        <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px;"><strong>목 12/31</strong><br>✏️ 우다다 1:1 학습 16:30<br>🔤 자원봉사 영어수업 19:30</div>
-        <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px; grid-column:span 2;"><strong>금 1/1</strong><br>🎍 새해 첫날 · 프로그램 일정이 없습니다</div>
-      </div></section>
+      <div class="weekly-row">
+        <article class="weekly-card" data-date="2026-12-28">
+          <div class="weekly-top">
+            <div><span class="weekly-day">월</span> <span class="weekly-date">12/28</span></div>
+            <span class="weekly-today-badge">TODAY</span>
+          </div>
+          <ul class="weekly-list">
+            <li class="weekly-item"><span class="weekly-time">18:00</span><span class="weekly-name">🎻 소악기</span></li>
+            <li class="weekly-item"><span class="weekly-time">18:00</span><span class="weekly-name">🔤 영어 수업</span></li>
+          </ul>
+        </article>
+        <article class="weekly-card" data-date="2026-12-29">
+          <div class="weekly-top">
+            <div><span class="weekly-day">화</span> <span class="weekly-date">12/29</span></div>
+            <span class="weekly-today-badge">TODAY</span>
+          </div>
+          <ul class="weekly-list">
+            <li class="weekly-item"><span class="weekly-time">16:30</span><span class="weekly-name">✏️ 우다다 1:1 학습</span></li>
+            <li class="weekly-item"><span class="weekly-time">18:00</span><span class="weekly-name">👀 눈높이</span></li>
+          </ul>
+        </article>
+        <article class="weekly-card" data-date="2026-12-30">
+          <div class="weekly-top">
+            <div><span class="weekly-day">수</span> <span class="weekly-date">12/30</span></div>
+            <span class="weekly-today-badge">TODAY</span>
+          </div>
+          <ul class="weekly-list">
+            <li class="weekly-item"><span class="weekly-time">16:00</span><span class="weekly-name">📚 중등 라스쿨</span></li>
+          </ul>
+        </article>
+        <article class="weekly-card" data-date="2026-12-31">
+          <div class="weekly-top">
+            <div><span class="weekly-day">목</span> <span class="weekly-date">12/31</span></div>
+            <span class="weekly-today-badge">TODAY</span>
+          </div>
+          <ul class="weekly-list">
+            <li class="weekly-item"><span class="weekly-time">16:30</span><span class="weekly-name">✏️ 우다다 1:1 학습</span></li>
+            <li class="weekly-item"><span class="weekly-time">19:30</span><span class="weekly-name">🔤 자원봉사 영어수업</span></li>
+          </ul>
+        </article>
+        <article class="weekly-card is-holiday" data-date="2027-01-01">
+          <div class="weekly-top">
+            <div><span class="weekly-day">금</span> <span class="weekly-date">1/1</span></div>
+            <span class="weekly-today-badge">TODAY</span>
+          </div>
+          <div class="weekly-off">🎍 새해 첫날<br>프로그램 휴무</div>
+        </article>
+      </div>
+      <div class="weekly-scroll-hint">옆으로 밀어 요일별 일정 보기 →</div>
+    </section>
+    <script>
+      (function () {
+        var now = new Date();
+        var kst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+        var iso = kst.getFullYear() + '-' + String(kst.getMonth() + 1).padStart(2, '0') + '-' + String(kst.getDate()).padStart(2, '0');
+        var el = document.querySelector('#weekly .weekly-card[data-date="' + iso + '"]');
+        if (el) {
+          el.classList.add('is-today');
+          if (el.scrollIntoView && window.innerWidth <= 780) {
+            el.scrollIntoView({ inline: 'center', block: 'nearest' });
+          }
+        }
+      })();
+    </script>
 
     
 <section class="section" id="menu">
