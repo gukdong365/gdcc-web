@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>국동지역아동센터</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F4ECDC;
+      --bg-accent: #1E2235;
+      --text: #1E2235;
+      --text-muted: #5A5E72;
+      --gold: #B68A2D;
+      --gold-soft: #E5D4AD;
+      --border: #E8DFCE;
+      --shadow: 0 8px 28px rgba(30, 34, 53, 0.06);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151824;
+        --bg-card: #1E2233;
+        --bg-soft: #262B40;
+        --bg-accent: #2C334D;
+        --text: #F6F2E8;
+        --text-muted: #B8BCCF;
+        --gold: #E0B95A;
+        --gold-soft: #4A4331;
+        --border: #31374F;
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      }
+      .logo-wrap img {
+        filter: invert(1) hue-rotate(180deg) brightness(1.08);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 22px 30px;
+      text-align: center;
+      box-shadow:0 4px 18px rgba(20,30,60,0.08);
+      overflow: hidden;
+    }
+
+    .hero-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(circle at 14% 20%, var(--gold) 1.5px, transparent 1.6px),
+        radial-gradient(circle at 86% 18%, var(--gold) 2px, transparent 2.1px),
+        radial-gradient(circle at 22% 78%, var(--gold) 1.2px, transparent 1.3px),
+        radial-gradient(circle at 80% 72%, var(--gold) 1.6px, transparent 1.7px);
+    }
+
+    .logo-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .logo-wrap img {
+      width: min(230px, 64vw);
+      height: auto;
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: "Hahmlet", serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-family: "Hahmlet", serif;
+      font-size: clamp(1.55rem, 4.5vw, 2.2rem);
+      font-weight: 700;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--bg-accent);
+      color: #FAF6EE;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 22px;
+    }
+
+    /* Progress & News Feed */
+    .progress-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .progress-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .progress-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow:0 4px 18px rgba(20,30,60,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .progress-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin: 0 0 2px;
+    }
+
+    .progress-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .badge {
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-soft);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--bg-accent);
+      color: #FAF6EE;
+      border-color: var(--bg-accent);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .news-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow:0 4px 18px rgba(20,30,60,0.08);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+      font: inherit;
+      transition: transform 0.12s ease;
+    }
+
+    .news-card:active {
+      transform: scale(0.99);
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .news-cat {
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .news-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 6px;
+    }
+
+    .news-excerpt {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--gold-soft);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 30, 0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 22px 20px;
+      box-shadow:0 4px 18px rgba(20,30,60,0.08);
+    }
+
+    .modal-close {
+      float: right;
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 4px 12px;
+    }
+
+    .section-head h2 {
+      font-family: "Hahmlet", serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .section-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow:0 4px 18px rgba(20,30,60,0.08);
+      min-width: 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .about-grid {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: "Hahmlet", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Programs */
+    .prog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .prog-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    @media (min-width: 680px) {
+      .prog-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-more-wrap {
+      margin-top: 14px;
+      text-align: center;
+    }
+    .gallery-nav {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .gallery-nav.show {
+      display: flex;
+    }
+    .guestbook-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .guestbook-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .guestbook-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .memo-card {
+      background: #FFFDF5;
+      border: 1px solid #EBD5A7;
+      border-left: 4px solid #D99B26;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow:0 4px 18px rgba(20,30,60,0.08);
+    }
+    .memo-msg {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #1A2433;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .memo-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #5B6678;
+    }
+    .memo-author {
+      font-weight: 700;
+      color: #1B365D;
+    }
+    .staff-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .staff-card {
+      flex: 0 0 calc((100% - 10px) / 2 - 0.01px);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow:0 4px 18px rgba(20,30,60,0.08);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    @media (min-width: 760px) {
+      .staff-grid {
+        gap: 14px;
+      }
+      .staff-card {
+        flex-basis: calc((100% - 28px) / 3 - 0.01px);
+      }
+    }
+    .staff-badge-top {
+      background: linear-gradient(135deg, #1B365D, #274B7D);
+      color: #FFFDF7;
+      padding: 7px 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .staff-lanyard-slot {
+      width: 28px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .staff-org {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #F7D488;
+    }
+    .staff-photo-wrap {
+      padding: 10px 10px 4px;
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(255, 253, 247, 0.7), transparent);
+    }
+    .staff-avatar {
+      width: 100%;
+      max-width: 120px;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #FFFDF7;
+      border: 1px solid var(--border);
+      box-shadow:0 4px 18px rgba(20,30,60,0.08);
+    }
+    .staff-info {
+      padding: 6px 10px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+    .staff-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 3px;
+    }
+    .staff-name {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .staff-role {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--navy);
+    }
+    .staff-duty {
+      margin: 0 0 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .staff-bio {
+      margin: 0;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+    .partner-strip {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      box-shadow:0 4px 18px rgba(20,30,60,0.08);
+    }
+    .partner-label {
+      margin: 0 0 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+    .partner-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .partner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--navy);
+      border: 1px solid rgba(217, 155, 38, 0.25);
+    }
+    .ost-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .ost-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .ost-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .ost-title {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .ost-frame {
+      width: 100%;
+      height: 152px;
+      border: 0;
+      border-radius: 12px;
+      display: block;
+    }
+    .prog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow:0 4px 18px rgba(20,30,60,0.08);
+      min-width: 0;
+    }
+    .prog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+    .prog-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--ink);
+    }
+    .prog-period {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .prog-desc {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 6px 0 0;
+    }
+
+    .prog-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prog-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .prog-list li + li {
+      margin-top: 4px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow:0 4px 18px rgba(20,30,60,0.08);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      width: 100%;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-cap {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .gallery-sub {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .prog-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Donation */
+    .donate-card {
+      background: linear-gradient(135deg, var(--bg-soft) 0%, var(--bg-card) 100%);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow:0 4px 18px rgba(20,30,60,0.08);
+    }
+
+    .account-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .account-bank {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .account-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .account-holder {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .copy-btn {
+      background: var(--bg-accent);
+      color: #FAF6EE;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .receipt-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+
+    /* ON:GI Top Banner */
+    .ongi-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #EEF3FA 0%, #FFFFFF 55%, #F4ECDC 100%);
+      border: 1.5px solid #C9D6EA;
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 18px rgba(20,30,60,0.08);
+    }
+
+    .ongi-banner-text {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .ongi-banner-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #2C466B;
+      background: #DCE6F5;
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+
+    .ongi-banner h2 {
+      font-family: "Hahmlet", serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      line-height: 1.45;
+    }
+
+    .ongi-banner p {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .ongi-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ongi-banner-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: #2C466B;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .ongi-banner-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #2C466B;
+      text-decoration: none;
+      padding: 8px 4px;
+    }
+
+    .ongi-banner-qr {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin: 0 auto;
+      text-decoration: none;
+    }
+
+    .ongi-banner-qr-box {
+      display: block;
+      padding: 7px;
+      background: #FFFFFF;
+      border: 1px solid #CFD9E8;
+      border-radius: 12px;
+    }
+
+    .ongi-banner-qr img {
+      width: 104px;
+      height: 104px;
+      display: block;
+    }
+
+    .ongi-banner-qr span {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .ongi-banner {
+        background: linear-gradient(135deg, #223049 0%, #2A3550 55%, #32384F 100%);
+        border-color: #3B4E72;
+      }
+      .ongi-banner-kicker { background: #34496E; color: #DCE8FA; }
+      .ongi-banner-btn { background: #4C70A8; }
+      .ongi-banner-link { color: #A9C4EC; }
+    }
+
+    /* Contact */
+    .info-rows {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .info-rows {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      background: var(--bg-soft);
+      border-radius: 12px;
+      min-width: 0;
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .info-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .edit-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+      section[id] { scroll-margin-top: 76px; }
+    body { padding-top: 64px; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav style="position:fixed; top:8px; left:50%; transform:translateX(-50%); width:min(1060px, calc(100% - 24px)); z-index:999; display:flex; gap:8px; overflow-x:auto; padding:10px 4px; margin-bottom:14px; background:rgba(20,24,40,0.92); backdrop-filter:blur(8px); border-radius:14px; scrollbar-width:none;">
+      <a href="#ongi-donate" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:#2C466B; color:#FFFFFF; font-weight:700; text-decoration:none; font-size:0.72rem;">💛 온기 후원</a>
+      <a href="#about" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">센터 소개</a>
+      <a href="#teachers" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">함께하는 선생님</a>
+      <a href="#spaces" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">센터 공간</a>
+      <a href="#notice" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">공지사항</a>
+      <a href="#weekly" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">이번 주 일정</a>
+      <a href="#menu" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">이번 주 급식</a>
+      <a href="#news" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">센터 소식</a>
+      <a href="#gallery" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">갤러리</a>
+      <a href="#programs" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">프로그램</a>
+      <a href="#admission" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">입소 안내</a>
+      <a href="#faq" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">자주 묻는 질문</a>
+      <a href="#donate" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:var(--gold-soft); color:var(--ink); font-weight:700; text-decoration:none; font-size:0.72rem;">후원 안내</a>
+      <a href="#guestbook" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">방명록</a>
+      <a href="#location" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">오시는 길</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="logo-wrap">
+        <img src="logo.png" alt="국동지역아동센터 로고" />
+      </div>
+      <span class="eyebrow">천개의 별들이 꿈꾸는</span>
+      <h1>국동지역아동센터</h1>
+      <p class="hero-desc">
+        투명한 운영과 따뜻한 돌봄으로 아이들의 미래를 함께하는<br />
+        전남 여수시 아동복지시설입니다.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#donate">💛 후원 안내</a>
+        <a class="btn btn-outline" href="tel:061-643-5553">📞 전화 문의</a>
+        <a class="btn btn-outline" href="#location">📍 오시는 길</a>
+      </div>
+    </header>
+
+    <section class="section" id="ongi-donate" aria-label="온기(ON:GI) 온라인 후원">
+      <div class="ongi-banner">
+        <div class="ongi-banner-text">
+          <span class="ongi-banner-kicker">ON:GI · 온라인 후원</span>
+          <h2>온기(ON:GI)로 간편하게 후원해 주세요</h2>
+          <p>계좌이체 없이 카드·간편결제로 바로 후원하실 수 있어요. QR 코드를 찍거나 아래 버튼을 눌러 아이들의 별빛을 함께 밝혀 주세요.</p>
+          <div class="ongi-banner-actions">
+            <a class="ongi-banner-btn" href="https://qr.ongi.site/qr/UeykF98N5tE7RFY3" target="_blank" rel="noopener noreferrer">카드·간편결제로 후원하기 →</a>
+            <a class="ongi-banner-link" href="#donate">후원 계좌·안내 보기 ↓</a>
+          </div>
+        </div>
+        <a class="ongi-banner-qr" href="https://qr.ongi.site/qr/UeykF98N5tE7RFY3" target="_blank" rel="noopener noreferrer" title="온기 후원 QR 코드">
+          <span class="ongi-banner-qr-box"><img src="photos/ongi-donate-qr.png" alt="국동지역아동센터 온기 후원 QR 코드" /></span>
+          <span>QR 스캔</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head">
+        <h2>센터 소개</h2>
+        <span class="section-sub">고유번호 787-82-00286</span>
+      </div>
+      <div class="about-grid">
+        <div class="card">
+          <p style="margin-top:0;">
+            <strong>국동지역아동센터</strong>는 아이들이 방과 후에도 따뜻하게 머물며 배우고 자라는 공간입니다.
+          </p>
+          <p style="font-size:0.93rem;">
+            2층에는 <strong>전남 1호 ‘캠코브러리’ 작은도서관</strong>이 있어 언제든 책을 읽으며 꿈을 키울 수 있고,
+            전면 리모델링을 마친 아늑한 공간에서 정원 49명의 아이들이 매일 즐겁게 생활하고 있어요.
+          </p>
+          <p style="margin-bottom:0; color:var(--text-muted); font-size:0.93rem;">
+            여수시 보조금과 전남사회복지공동모금회, 다양한 기업·재단 공모사업을 투명하게 운영하며,
+            아이 한 명 한 명이 저마다의 빛을 내는 ‘보석’으로 자라날 수 있도록 학습·급식·문화체험·정서 돌봄을 함께합니다.
+          </p>
+        </div>
+        <div class="card" style="text-align:center; padding:24px 20px;">
+          <div style="font-size:0.82rem; letter-spacing:0.12em; color:var(--gold); font-weight:700; margin-bottom:8px;">✨ 이번 주 한마디</div>
+          <div id="quote-date" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">2026년 12월 28일 ~ 2027년 1월 1일</div>
+          <p id="quote-text" style="margin:0; font-size:1.12rem; line-height:1.7; font-weight:600;">사랑의 먼 길을 가려면<br>작은 기쁨들과 친해야 하네</p>
+          <p id="quote-source" style="margin:10px 0 0; color:var(--text-muted); font-size:0.88rem;">— 이해인, 「작은 기쁨」</p>
+        </div>
+      </div>
+      <div class="partner-strip" aria-label="협력 및 지원 기관">
+        <p class="partner-label">🤝 함께하는 협력 · 지원 기관</p>
+        <div class="partner-badges">
+          <span class="partner-badge">🏛️ 여수시</span>
+          <span class="partner-badge">🍚 급식관리지원센터</span>
+          <span class="partner-badge">📚 캠코</span>
+          <span class="partner-badge">⛑️ 대한적십자사</span>
+          <span class="partner-badge">💛 사랑의열매 전남모금회</span>
+          <span class="partner-badge">🎓 KB국민은행 라스쿨</span>
+          <span class="partner-badge">🎨 CJ도너스캠프</span>
+          <span class="partner-badge">🥁 국립국악원</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="teachers">
+      <div class="section-head">
+        <h2>함께하는 선생님</h2>
+        <span class="section-sub">아이들과 함께하는 선생님들</span>
+      </div>
+      <div class="staff-grid">
+        <article class="staff-card">
+          <div class="staff-badge-top">
+            <span class="staff-lanyard-slot" aria-hidden="true"></span>
+            <span class="staff-org">국동지역아동센터</span>
+          </div>
+          <div class="staff-photo-wrap">
+            <img class="staff-avatar" src="photos/staff-bori.jpg" alt="김보리 센터장 일러스트">
+          </div>
+          <div class="staff-info">
+            <div class="staff-head">
+              <h3 class="staff-name">김보리</h3>
+              <span class="staff-role">센터장</span>
+            </div>
+            <p class="staff-duty">기관 운영 총괄</p>
+            <p class="staff-bio">사업 계획과 예산, 인력 운영을 책임지며, 투명한 운영과 열린 소통으로 아이들이 안전하고 건강하게 성장할 수 있는 환경을 만듭니다.</p>
+          </div>
+        </article>
+        <article class="staff-card">
+          <div class="staff-badge-top">
+            <span class="staff-lanyard-slot" aria-hidden="true"></span>
+            <span class="staff-org">국동지역아동센터</span>
+          </div>
+          <div class="staff-photo-wrap">
+            <img class="staff-avatar" src="photos/staff-jinhwa.jpg" alt="문진화 생활복지사 일러스트">
+          </div>
+          <div class="staff-info">
+            <div class="staff-head">
+              <h3 class="staff-name">문진화</h3>
+              <span class="staff-role">생활복지사</span>
+            </div>
+            <p class="staff-duty">센터 업무 총괄 · 운영 지원</p>
+            <p class="staff-bio">센터의 모든 실무가 흔들림 없이 돌아가도록 중심을 잡는 든든한 버팀목이자, 아이들 곁을 지키는 핵심 리더입니다.</p>
+          </div>
+        </article>
+        <article class="staff-card">
+          <div class="staff-badge-top">
+            <span class="staff-lanyard-slot" aria-hidden="true"></span>
+            <span class="staff-org">국동지역아동센터</span>
+          </div>
+          <div class="staff-photo-wrap">
+            <img class="staff-avatar" src="photos/staff-hyerim.jpg" alt="전혜림 생활복지사 일러스트">
+          </div>
+          <div class="staff-info">
+            <div class="staff-head">
+              <h3 class="staff-name">전혜림</h3>
+              <span class="staff-role">생활복지사</span>
+            </div>
+            <p class="staff-duty">프로그램 기획·운영 · 급식·회계</p>
+            <p class="staff-bio">아이들이 즐거워하는 다채로운 프로그램을 기획·운영하고, 건강한 급식과 투명한 회계를 책임집니다.</p>
+          </div>
+        </article>
+        <article class="staff-card">
+          <div class="staff-badge-top">
+            <span class="staff-lanyard-slot" aria-hidden="true"></span>
+            <span class="staff-org">국동지역아동센터</span>
+          </div>
+          <div class="staff-photo-wrap">
+            <img class="staff-avatar" src="photos/staff-mirim.jpg" alt="유미림 생활복지사 일러스트">
+          </div>
+          <div class="staff-info">
+            <div class="staff-head">
+              <h3 class="staff-name">유미림</h3>
+              <span class="staff-role">생활복지사</span>
+            </div>
+            <p class="staff-duty">유관기관 협력 · 센터 운영 지원</p>
+            <p class="staff-bio">학교와 지역사회 유관기관과의 든든한 연결고리가 되어 센터 안팎의 업무가 매끄럽게 이어지도록 돕습니다.</p>
+          </div>
+        </article>
+        <article class="staff-card">
+          <div class="staff-badge-top">
+            <span class="staff-lanyard-slot" aria-hidden="true"></span>
+            <span class="staff-org">국동지역아동센터</span>
+          </div>
+          <div class="staff-photo-wrap">
+            <img class="staff-avatar" src="photos/staff-seungeon.png" alt="이승언 사회복무요원 일러스트">
+          </div>
+          <div class="staff-info">
+            <div class="staff-head">
+              <h3 class="staff-name">이승언</h3>
+              <span class="staff-role">사회복무요원</span>
+            </div>
+            <p class="staff-duty">학습 지도 · 생활 지도 · 센터 지원</p>
+            <p class="staff-bio">아이들 공부를 다정하게 챙겨 주고, 센터 곳곳을 부지런히 살피며 열심히 도와주는 든든한 선생님입니다.</p>
+          </div>
+        </article>
+        <article class="staff-card">
+          <div class="staff-badge-top">
+            <span class="staff-lanyard-slot" aria-hidden="true"></span>
+            <span class="staff-org">국동지역아동센터</span>
+          </div>
+          <div class="staff-photo-wrap">
+            <img class="staff-avatar" src="photos/staff-yugil.png" alt="박유길 사회복무요원 일러스트">
+          </div>
+          <div class="staff-info">
+            <div class="staff-head">
+              <h3 class="staff-name">박유길</h3>
+              <span class="staff-role">사회복무요원</span>
+            </div>
+            <p class="staff-duty">생활 지도 · 학습 지원 · 환경 돌봄</p>
+            <p class="staff-bio">아이들 마음을 세심하게 살피며 학습과 생활을 함께해 주는 다정하고 성실한 선생님입니다.</p>
+          </div>
+        </article>
+        <article class="staff-card">
+          <div class="staff-badge-top">
+            <span class="staff-lanyard-slot" aria-hidden="true"></span>
+            <span class="staff-org">국동지역아동센터</span>
+          </div>
+          <div class="staff-photo-wrap">
+            <img class="staff-avatar" src="photos/staff-jungsu.png" alt="호랑이 쌤 돌봄교사 일러스트">
+          </div>
+          <div class="staff-info">
+            <div class="staff-head">
+              <h3 class="staff-name">호랑이 쌤</h3>
+              <span class="staff-role">돌봄교사</span>
+            </div>
+            <p class="staff-duty">경계선아동 전담</p>
+            <p class="staff-bio">센터 맨 앞자리에서 언제나 아이들을 반겨 주시는 든든한 할아버지 선생님입니다. 경계선아동 한 명 한 명의 곁을 세심하게 살피며 따뜻하게 돌봐 주십니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="spaces">
+      <div class="section-head">
+        <h2>센터 공간 둘러보기</h2>
+        <span class="section-sub">새롭게 단장한 깨끗한 돌봄 환경</span>
+      </div>
+      <div class="gallery-grid">
+        <button class="gallery-card" type="button" onclick="openPhoto('photos/room-library.jpg','2층 캠코브러리 작은도서관','전남 1호 캠코브러리 작은도서관에서 자유롭게 책을 읽습니다.')">
+          <img src="photos/room-library.jpg" alt="국동지역아동센터 2층 캠코브러리 작은도서관" />
+          <div class="gallery-cap">2층 캠코브러리 작은도서관<span class="gallery-sub">전남 1호 · 독서 문화 공간</span></div>
+        </button>
+        <button class="gallery-card" type="button" onclick="openPhoto('photos/room-dining.jpg','2층 식당','아이들이 매일 따뜻하고 균형 잡힌 급식과 간식을 먹는 공간입니다.')">
+          <img src="photos/room-dining.jpg" alt="국동지역아동센터 2층 식당" />
+          <div class="gallery-cap">2층 식당<span class="gallery-sub">청결한 조리 · 급식 공간</span></div>
+        </button>
+        <button class="gallery-card" type="button" onclick="openPhoto('photos/room-main.jpg','메인 학습 · 활동실','넓고 밝은 공간에서 수업과 프로그램이 진행됩니다.')">
+          <img src="photos/room-main.jpg" alt="국동지역아동센터 메인 학습실" />
+          <div class="gallery-cap">메인 학습 · 활동실<span class="gallery-sub">대형 TV · 아치형 공간</span></div>
+        </button>
+        <button class="gallery-card" type="button" onclick="openPhoto('photos/room-study.jpg','소그룹 학습실','조용하고 집중하기 좋은 학습 공간입니다.')">
+          <img src="photos/room-study.jpg" alt="국동지역아동센터 소그룹 학습실" />
+          <div class="gallery-cap">소그룹 학습실<span class="gallery-sub">기초학습 · 멘토링</span></div>
+        </button>
+        <button class="gallery-card" type="button" onclick="openPhoto('photos/room-counseling.jpg','상담실','아이들과 학부모님의 마음을 나누는 따뜻한 공간입니다.')">
+          <img src="photos/room-counseling.jpg" alt="국동지역아동센터 상담실" />
+          <div class="gallery-cap">상담실<span class="gallery-sub">아동 · 학부모 상담</span></div>
+        </button>
+        <button class="gallery-card" type="button" onclick="openPhoto('photos/room-lounge.jpg','센터 휴식 · 소통 공간','아이들이 편안하게 쉬고 어울리는 아늑한 공간입니다.')">
+          <img src="photos/room-lounge.jpg" alt="국동지역아동센터 휴식 공간" />
+          <div class="gallery-cap">휴식 · 소통 공간<span class="gallery-sub">아늑한 간접조명 인테리어</span></div>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="notice">
+      <div class="section-head">
+        <h2>공지사항</h2>
+        <span class="section-sub">학부모님 꼭 확인해 주세요</span>
+      </div>
+      <div class="donate-card" style="font-size:0.95rem; line-height:1.8;">
+        <p style="margin:0;">새 공지가 있으면 이곳에 올려드립니다. 휴원일·행사·방학 중 운영 시간은 센터 전화(061-643-5553)로도 확인하실 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="section" id="weekly">
+      <div class="section-head">
+        <h2>이번 주 일정</h2>
+        <span class="section-sub">12월 5주차 · 월~금 운영</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; font-size:0.92rem; line-height:1.6;">
+        <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px;"><strong>월 12/28</strong><br>🎻 소악기 18:00<br>🔤 영어 수업 18:00</div>
+        <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px;"><strong>화 12/29</strong><br>✏️ 우다다 1:1 학습 16:30<br>👀 눈높이 18:00</div>
+        <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px;"><strong>수 12/30</strong><br>📚 중등 라스쿨 16:00</div>
+        <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px;"><strong>목 12/31</strong><br>✏️ 우다다 1:1 학습 16:30<br>🔤 자원봉사 영어수업 19:30</div>
+        <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px; grid-column:span 2;"><strong>금 1/1</strong><br>🎍 새해 첫날 · 프로그램 일정이 없습니다</div>
+      </div></section>
+
+    
+<section class="section" id="menu">
+      <div class="section-head">
+        <h2>이번 주 급식</h2>
+        <span class="section-sub">12월 28일 ~ 1월 1일 · 월~금</span>
+      </div>
+      <div class="donate-card" style="font-size:0.95rem; line-height:1.7;">
+        <div class="menu-day" data-date="2026-12-28" style="padding:10px 12px; border-radius:12px; margin-bottom:8px; background:rgba(127,127,127,0.07);"><strong>월 12/28</strong><br><span>오후간식 찐밤/우유</span><br><span>저녁 현미밥, 시래기된장국, 돼지고기단호박찜, 잔멸치볶음, 배추김치</span></div>
+        <div class="menu-day" data-date="2026-12-29" style="padding:10px 12px; border-radius:12px; margin-bottom:8px; background:rgba(127,127,127,0.07);"><strong>화 12/29</strong><br><span>오후간식 호빵</span><br><span>저녁 흑미밥, 김칫국, 고등어카레구이, 감자베이컨볶음, 깍두기</span></div>
+        <div class="menu-day" data-date="2026-12-30" style="padding:10px 12px; border-radius:12px; margin-bottom:8px; background:rgba(127,127,127,0.07);"><strong>수 12/30</strong><br><span>오후간식 딸기</span><br><span>저녁 잡곡밥, 쑥갓어묵국, 순살닭갈비, 콩나물무침, 배추김치</span></div>
+        <div class="menu-day" data-date="2026-12-31" style="padding:10px 12px; border-radius:12px; margin-bottom:8px; background:rgba(127,127,127,0.07);"><strong>목 12/31</strong><br><span>오후간식 오렌지</span><br><span>저녁 마파두부덮밥, 숭늉, 후르츠탕수육, 배추김치</span></div>
+        <div class="menu-day" data-date="2027-01-01" style="padding:10px 12px; border-radius:12px; margin-bottom:8px; background:rgba(127,127,127,0.07);"><strong>금 1/1</strong><br><span>새해 첫날 · 급식이 없습니다</span></div>
+        <p style="margin:12px 0 0; font-size:0.85rem; color:var(--text-muted);">여수시어린이·사회복지 급식관리지원센터 식단 기준이며, 식자재 수급에 따라 동일 식품군 안에서 변경될 수 있습니다. 알레르기 특이사항은 센터로 알려 주세요.</p>
+      </div>
+        <script>
+(function(){var n=new Date();var s=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");document.querySelectorAll(".menu-day").forEach(function(el){if(el.dataset.date===s){el.style.background="rgba(212,175,55,0.16)";el.style.border="1px solid var(--gold)";var b=document.createElement("span");b.textContent=" 오늘";b.style.cssText="color:var(--gold);font-weight:700;";el.querySelector("strong").after(b);}});})();
+        </script>
+    </section>
+    <section class="section" id="news">
+      <div class="section-head">
+        <h2>프로그램 진행상황</h2>
+        <a class="btn-mini" href="prompt:센터 홈페이지 게시판에 새 글 올려줘: ">✍️ 새 글 올리기</a>
+      </div>
+
+      <div class="progress-list">
+        <div class="progress-item">
+          <div>
+            <p class="progress-name">KB라스쿨 중등 4기</p>
+            <p class="progress-desc">중등 학습 멘토링 및 진로 지원</p>
+          </div>
+          <span class="badge">진행 중</span>
+        </div>
+        <div class="progress-item">
+          <div>
+            <p class="progress-name">CJ도너스캠프 문화다양성 교실</p>
+            <p class="progress-desc">꿈키움 문화·창작 체험 활동</p>
+          </div>
+          <span class="badge">완료 (2026)</span>
+        </div>
+        <div class="progress-item">
+          <div>
+            <p class="progress-name">야간보호사업</p>
+            <p class="progress-desc">야간 돌봄·저녁 식사 및 귀가 지도</p>
+          </div>
+          <span class="badge">연중 운영</span>
+        </div>
+        <div class="progress-item">
+          <div>
+            <p class="progress-name">캠코 독서 프로그램</p>
+            <p class="progress-desc">독서 지도 및 독후 활동</p>
+          </div>
+          <span class="badge">진행 중</span>
+        </div>
+        <div class="progress-item">
+          <div>
+            <p class="progress-name">Hi과학교실 (단기 프로그램)</p>
+            <p class="progress-desc">창의 과학 실험 체험</p>
+          </div>
+          <span class="badge">완료 (2026)</span>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="section" id="news-board">
+      <div class="section-head">
+        <h2>센터 소식</h2>
+        <span class="section-sub">공지·프로그램·후원 소식</span>
+      </div>
+      <div class="filter-bar" role="tablist" aria-label="소식 분류">
+        <button class="filter-btn" type="button" onclick="filterNews('공지', this)">공지</button>
+        <button class="filter-btn" type="button" onclick="filterNews('프로그램', this)">프로그램</button>
+        <button class="filter-btn" type="button" onclick="filterNews('후원·나눔', this)">후원·나눔</button>
+      </div>
+
+      <div class="news-grid" id="news-grid">
+        <button class="news-card" type="button" data-cat="후원·나눔" onclick="openPost(2)">
+          <div class="news-meta"><span class="news-cat">후원·나눔</span><span>2026. 12. 24.</span></div>
+          <h3 class="news-title">온기(ON:GI)로 간편하게 후원해 주세요</h3>
+          <p class="news-excerpt">QR 스캔 한 번으로 카드·간편결제 후원이 가능합니다. 페이지 맨 위 배너에서도 바로 참여하실 수 있어요.</p>
+        </button>
+        <button class="news-card" type="button" data-cat="공지" onclick="openPost(0)">
+          <div class="news-meta"><span class="news-cat">공지</span><span>2026. 12. 15.</span></div>
+          <h3 class="news-title">국동지역아동센터 홈페이지 &amp; 블로그 새 단장</h3>
+          <p class="news-excerpt">새 로고 ‘천개의 별들이 꿈꾸는 국동지역아동센터’와 함께 소통 창구를 새롭게 단장했습니다.</p>
+        </button>
+        <button class="news-card" type="button" data-cat="프로그램" onclick="openPost(1)">
+          <div class="news-meta"><span class="news-cat">프로그램</span><span>2026. 12.</span></div>
+          <h3 class="news-title">2026년 학습·문화·돌봄 프로그램 운영 현황</h3>
+          <p class="news-excerpt">KB라스쿨, 문화다양성 교실, 야간보호사업 등 아이들과 함께하는 프로그램을 소개합니다.</p>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head">
+        <h2>센터 활동 갤러리</h2>
+        <span class="section-sub">아이들의 행복한 순간 25장</span>
+      </div>
+      <div class="filter-bar" role="tablist" aria-label="갤러리 주제 필터">
+        <button class="filter-btn active" type="button" onclick="filterGallery('all', this)">전체 (25)</button>
+        <button class="filter-btn" type="button" onclick="filterGallery('happy', this)">😊 행복한 일상·배움</button>
+        <button class="filter-btn" type="button" onclick="filterGallery('camp', this)">🏕️ 캠프·나들이</button>
+        <button class="filter-btn" type="button" onclick="filterGallery('art', this)">🎶 문화·예술·체험</button>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <p style="margin:12px 0 0; font-size:0.85rem; color:var(--text-muted); text-align:center;">센터 활동 사진은 보호자 동의 범위 안에서 게시합니다. 게시 중단을 원하시면 센터(061-643-5553)로 연락 주세요.</p>
+      <div class="gallery-more-wrap">
+        <button class="btn btn-outline" id="gallery-more-btn" type="button" onclick="toggleGalleryMore()">📸 사진 더보기 (전체 25장)</button>
+      </div>
+    </section>
+
+    <section class="section" id="programs">
+      <div class="section-head">
+        <h2>2026년 주요 프로그램</h2>
+        <span class="section-sub">아이들의 배움과 성장 이야기</span>
+      </div>
+      <div class="filter-bar" role="tablist" aria-label="프로그램 분야 필터">
+        <button class="filter-btn active" type="button" onclick="filterPrograms('all', this)">전체 (12)</button>
+        <button class="filter-btn" type="button" onclick="filterPrograms('edu', this)">📚 학습·디지털</button>
+        <button class="filter-btn" type="button" onclick="filterPrograms('art', this)">🎨 독서·문화예술</button>
+        <button class="filter-btn" type="button" onclick="filterPrograms('camp', this)">🏕️ 체험·캠프</button>
+        <button class="filter-btn" type="button" onclick="filterPrograms('care', this)">🛡️ 보호·자치</button>
+      </div>
+      <div class="prog-grid" id="prog-grid">
+        <article class="prog-card" data-cat="art">
+          <img class="prog-thumb" src="photos/reading.jpg" alt="캠코브러리 독서 프로그램" />
+          <div class="prog-meta"><span class="prog-badge">독서·문화예술</span><span class="prog-period">연중 상시</span></div>
+          <h3 class="prog-title">📖 전남 1호 캠코브러리 독서</h3>
+          <p class="prog-desc">2층 캠코브러리 작은도서관에서 매일 책을 읽고 독후활동을 나누며, 생각의 힘과 어휘력을 자연스럽게 키웁니다.</p>
+        </article>
+        <article class="prog-card" data-cat="edu">
+          <img class="prog-thumb" src="photos/ailiteracy.jpg" alt="AI 리터러시 교육" />
+          <div class="prog-meta"><span class="prog-badge">학습·디지털</span><span class="prog-period">2026.09 ~ 10</span></div>
+          <h3 class="prog-title">🤖 AI 리터러시 · 모바일페인팅</h3>
+          <p class="prog-desc">디지털 기기와 인공지능을 안전하고 창의적으로 다루는 법을 배우고, 태블릿으로 나만의 그림 작품을 완성합니다.</p>
+        </article>
+        <article class="prog-card" data-cat="edu">
+          <img class="prog-thumb" src="photos/science.jpg" alt="생활과학교실 실험 수업" />
+          <div class="prog-meta"><span class="prog-badge">학습·디지털</span><span class="prog-period">2026.04 ~ 12</span></div>
+          <h3 class="prog-title">🔬 생활과학교실 &amp; Hi과학교실</h3>
+          <p class="prog-desc">생활 속 과학 원리를 직접 만지고 실험하며 호기심을 키우는 탐구 수업입니다. 단기 Hi과학교실과 함께 진행했습니다.</p>
+        </article>
+        <article class="prog-card" data-cat="edu">
+          <img class="prog-thumb" src="photos/udada.jpg" alt="우다다 학습 프로그램" />
+          <div class="prog-meta"><span class="prog-badge">학습·디지털</span><span class="prog-period">2026.05 ~ 12</span></div>
+          <h3 class="prog-title">🌏 우다다 학습 &amp; KB라스쿨·눈높이</h3>
+          <p class="prog-desc">다문화 아동 1:1 맞춤 학습(우다다), KB라스쿨 중등 4기 멘토링, 눈높이·영어(정규·자원봉사)로 기초학력을 탄탄히 다집니다.</p>
+        </article>
+        <article class="prog-card" data-cat="art">
+          <img class="prog-thumb" src="photos/choir.jpg" alt="보듬동행 어린이연합합창단 발표회" />
+          <div class="prog-meta"><span class="prog-badge">독서·문화예술</span><span class="prog-period">2026.09 ~ 12</span></div>
+          <h3 class="prog-title">🎶 보듬동행합창단 &amp; 소악기 연주</h3>
+          <p class="prog-desc">친구들과 목소리를 맞추어 무대에 서는 합창단 활동과 소악기 연주를 통해 협동심과 무대 자신감을 기릅니다.</p>
+        </article>
+        <article class="prog-card" data-cat="art">
+          <img class="prog-thumb" src="photos/gugak.jpg" alt="찾아가는 국악동행 발표회" />
+          <div class="prog-meta"><span class="prog-badge">독서·문화예술</span><span class="prog-period">2026.04 ~ 11</span></div>
+          <h3 class="prog-title">🥁 찾아가는 국악동행</h3>
+          <p class="prog-desc">우리 전통 가락과 장단을 직접 연주하고 발표회 무대까지 함께 올리며 우리 문화의 멋을 온몸으로 느꼈습니다.</p>
+        </article>
+        <article class="prog-card" data-cat="art">
+          <img class="prog-thumb" src="photos/chick.jpg" alt="토끼쌤의 꼼지락교실" />
+          <div class="prog-meta"><span class="prog-badge">독서·문화예술</span><span class="prog-period">연중 특별활동</span></div>
+          <h3 class="prog-title">🐰 토끼쌤의 꼼지락교실</h3>
+          <p class="prog-desc">병아리 관찰, 나만의 컵·키캡 만들기, 인절미·가랑드 요리까지 손으로 만들고 오감으로 배우는 인기 체험 시간입니다.</p>
+        </article>
+        <article class="prog-card" data-cat="camp">
+          <img class="prog-thumb" src="photos/citycamp.jpg" alt="어촌 어린이 도시체험 캠프" />
+          <div class="prog-meta"><span class="prog-badge">체험·캠프</span><span class="prog-period">2026.11.24 ~ 26</span></div>
+          <h3 class="prog-title">🏙️ 어촌 어린이 도시체험 캠프</h3>
+          <p class="prog-desc">여수를 떠나 서울·수도권의 다양한 문화·과학·진로 현장을 직접 경험하며 더 넓은 세상을 꿈꾸는 2박 3일 캠프입니다.</p>
+        </article>
+        <article class="prog-card" data-cat="camp">
+          <img class="prog-thumb" src="photos/summercamp.jpg" alt="2026 여름캠프" />
+          <div class="prog-meta"><span class="prog-badge">체험·캠프</span><span class="prog-period">2026.08.10 ~ 12</span></div>
+          <h3 class="prog-title">🌊 2026 여름캠프 &amp; 한마음체육대회</h3>
+          <p class="prog-desc">무더운 여름 물놀이와 야외 바베큐, 지역 아동들이 함께 뛰는 한마음체육대회로 잊지 못할 여름 추억을 만들었습니다.</p>
+        </article>
+        <article class="prog-card" data-cat="camp">
+          <img class="prog-thumb" src="photos/stepcamp.jpg" alt="한걸음캠프" />
+          <div class="prog-meta"><span class="prog-badge">체험·캠프</span><span class="prog-period">2026.10.21 ~ 22</span></div>
+          <h3 class="prog-title">🦖 한걸음캠프 &amp; 여수세계섬박람회</h3>
+          <p class="prog-desc">여수세계섬박람회 관람과 한걸음캠프, 뮤지컬·영화 관람, 스페이스파크 나들이 등 다채로운 현장 체험을 이어갑니다.</p>
+        </article>
+        <article class="prog-card" data-cat="edu">
+          <img class="prog-thumb" src="photos/hangul.jpg" alt="문화다양성 및 진로 경제 교육" />
+          <div class="prog-meta"><span class="prog-badge">학습·디지털</span><span class="prog-period">2026.05 ~ 11</span></div>
+          <h3 class="prog-title">💼 꿈찾기 · 경제교실 · 문화다양성</h3>
+          <p class="prog-desc">찾아가는 꿈찾기·가족플러스 직업체험, 경제꿈터 금융교실, CJ도너스캠프 문화다양성 교실(2026 완료)로 시야를 넓힙니다.</p>
+        </article>
+        <article class="prog-card" data-cat="care">
+          <img class="prog-thumb" src="photos/expo.jpg" alt="보호 급식 자치 활동" />
+          <div class="prog-meta"><span class="prog-badge">보호·자치</span><span class="prog-period">연중 상시</span></div>
+          <h3 class="prog-title">🛡️ 야간보호 · 급식 · 아동자치회의</h3>
+          <p class="prog-desc">복권기금 야간보호사업과 균형 잡힌 급식·간식, 아동자치회의, 아동권리·폭력예방·영양위생교육으로 안전하게 돌봅니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="admission">
+      <div class="section-head">
+        <h2>입소 안내</h2>
+        <span class="section-sub">방과 후 돌봄이 필요한 아이들을 기다립니다</span>
+      </div>
+      <div class="donate-card">
+        <p style="margin:0 0 12px; font-size:0.95rem;">
+          국동지역아동센터는 방과 후 돌봄이 필요한 지역 아이들이 안전하고 따뜻하게 머물며 배우고 성장하는 공간입니다. 정원 49명의 아이들이 학습·급식·문화체험·정서 돌봄을 함께하고 있어요.
+        </p>
+        <ul style="margin:0 0 12px; padding-left:20px; font-size:0.95rem; line-height:1.8;">
+          <li><strong>이용 대상:</strong> 방과 후 돌봄이 필요한 초·중·고등학생 (만 18세 미만 아동)</li>
+          <li><strong>운영 시간:</strong> 10:30~21:30</li>
+          <li><strong>이용 내용:</strong> 학습 지도, 급식·간식, 독서·문화예술·체험 프로그램, 야간보호, 정서지원</li>
+          <li><strong>신청 방법:</strong> 먼저 센터로 전화해 상담해 주세요. 정원이 차 있으면 대기자로 등록해 드리며, 자리가 나면 순서대로 연락드립니다.</li>
+          <li><strong>이용료:</strong> 무료</li>
+          <li><strong>문의:</strong> 061-643-5553 · gukdong365@gmail.com</li>
+          <li><strong>주소:</strong> 전남 여수시 구봉산길 11, 1·2층</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2>자주 묻는 질문</h2>
+        <span class="section-sub">학부모님들이 많이 물어보세요</span>
+      </div>
+      <div class="donate-card">
+                <p style="margin:0 0 8px; font-size:0.95rem;"><strong>Q. 급식과 간식은 제공되나요?</strong><br>A. 네, 균형 잡힌 급식과 간식을 제공합니다. 알레르기 등 특이사항은 입소 상담 때 알려 주세요.</p>
+        <p style="margin:0 0 8px; font-size:0.95rem;"><strong>Q. 늦게까지 돌봄이 가능한가요?</strong><br>A. 복권기금 야간보호사업을 연중 운영하고 있어, 해당 아동은 저녁 식사와 귀가 지도까지 함께합니다. 자세한 시간은 전화로 문의해 주세요.</p>
+        <p style="margin:0; font-size:0.95rem;"><strong>Q. 중간에 입소할 수 있나요?</strong><br>A. 정원에 여유가 있으면 가능합니다. 먼저 전화로 확인해 주세요.</p>
+      </div>
+    </section>
+
+    <section class="section" id="donate">
+      <div class="section-head">
+        <h2>후원 · 자원봉사 안내</h2>
+        <span class="section-sub">작은 정성이 큰 별이 됩니다</span>
+      </div>
+      <div class="donate-card">
+        <p style="margin:0; font-size:0.95rem;">
+          정기·일시 후원금과 간식·학용품 물품 후원, 학습·재능기부 자원봉사는 아이들의 방과 후 일상을 지키는 큰 힘이 됩니다.
+        </p>
+
+        <div class="account-box">
+          <div>
+            <span class="account-bank">NH농협은행 후원 계좌 (길게 눌러 복사)</span>
+            <span class="account-num" id="acct-num" style="user-select: all; -webkit-user-select: all;">351-1386-2849-43</span>
+            <div class="account-holder">예금주 : 국동지역아동센터</div>
+          </div>
+        </div>
+
+        <div class="account-box" style="margin-top:12px;">
+          <div style="flex:1; min-width:200px;">
+            <span class="account-bank">온기(ON:GI) 카드 · 간편결제 후원</span>
+            <div class="account-holder" style="margin-top:4px;">계좌이체 없이 스마트폰으로 간편하게 후원하실 수 있어요.</div>
+            <div style="margin-top:6px; font-size:0.8rem; color:var(--text-muted);">QR 코드는 맨 위 배너에서도 보실 수 있어요.</div>
+          </div>
+          <a href="https://qr.ongi.site/qr/UeykF98N5tE7RFY3" target="_blank" rel="noopener noreferrer"
+             style="display:inline-block; margin-top:10px; padding:10px 18px; border-radius:12px; background:#2C466B; color:#FFFFFF; font-weight:700; font-size:0.9rem; text-decoration:none;">
+            카드·간편결제로 후원하기 →
+          </a>
+        </div>
+
+        <p class="receipt-note">
+          <strong>기부금 영수증 발행 안내:</strong> 후원 후 센터 전화(<strong>061-643-5553</strong>) 또는
+          이메일(<strong>gukdong365@gmail.com</strong>)로 성함·연락처·발급 정보를 알려주시면 연말정산/법인세 공제용 기부금 영수증을 발급해 드립니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="guestbook">
+      <div class="section-head">
+        <h2>응원 방명록 메모보드</h2>
+        <span class="section-sub">로그인 없이 따뜻한 한마디를 남겨 주세요</span>
+      </div>
+      <div class="guestbook-actions">
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSef62dznW-wMaDx9CUgG07-Opwe7vtXklViuu_pdwIlCAYHGQ/viewform" target="_blank" rel="noopener noreferrer">✍️ 응원 한마디 남기기</a>
+        <button class="btn btn-outline" type="button" onclick="loadGuestbook(true)">🔄 새 글 불러오기</button>
+      </div>
+      <div class="guestbook-grid" id="guestbook-grid">
+        <div class="memo-card">
+          <p class="memo-msg">천개의 별들이 꿈꾸는 국동지역아동센터 홈페이지 오픈을 축하합니다! 따뜻한 응원 한마디 남겨 주세요 🌟</p>
+          <div class="memo-meta"><span class="memo-author">국동지역아동센터</span><span>2026. 12. 15.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="location">
+      <div class="section-head">
+        <h2>오시는 길 · 연락처</h2>
+      </div>
+      <div class="card">
+        <div class="info-rows">
+          <div class="info-item">
+            <span class="info-label">주소</span>
+            <span class="info-val">전남 여수시 구봉산길 11, 1·2층</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">전화 / 팩스</span>
+            <span class="info-val">061-643-5553 / 061-643-5554</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">이메일</span>
+            <span class="info-val">gukdong365@gmail.com</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">네이버 블로그</span>
+            <span class="info-val">blog.naver.com/kkookdong</span>
+          </div>
+        </div>
+
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://map.naver.com/p/search/%EC%A0%84%EB%82%A8%20%EC%97%AC%EC%88%98%EC%8B%9C%20%EA%B5%AC%EB%B4%89%EC%82%B0%EA%B8%B8%2011">🗺️ 네이버 지도로 보기</a>
+          <a class="btn btn-outline" href="https://blog.naver.com/kkookdong">📝 블로그 바로가기</a>
+          <a class="btn btn-outline" href="tel:061-643-5553">📞 전화 문의</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>천개의 별들이 꿈꾸는 국동지역아동센터</div>
+      <a class="edit-link" href="prompt:국동지역아동센터 홈페이지 내용을 수정하고 싶어요.">✏️ 홈페이지 내용 수정 요청</a>
+    </footer>
+  </main>
+  <div class="modal-backdrop" id="post-modal" onclick="closeModal(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" onclick="closeModal()">닫기</button>
+      <div class="news-meta" style="margin-bottom:8px;">
+        <span class="news-cat" id="modal-cat"></span>
+        <span id="modal-date"></span>
+      </div>
+      <h3 id="modal-title" style="font-family:'Hahmlet',serif; margin:0 0 12px;"></h3>
+      <img id="modal-img" src="" alt="" style="display:none; width:100%; border-radius:12px; margin-bottom:12px;" />
+      <div id="modal-body" style="font-size:0.94rem; color:var(--text-muted); white-space:pre-line;"></div>
+      <div class="gallery-nav" id="gallery-nav">
+        <button class="btn btn-outline" type="button" onclick="stepPhoto(-1)">‹ 이전 사진</button>
+        <span id="gallery-counter" style="font-size:0.84rem; color:var(--text-muted); font-weight:600;"></span>
+        <button class="btn btn-outline" type="button" onclick="stepPhoto(1)">다음 사진 ›</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const POSTS = [
+      {
+        cat: "공지",
+        date: "2026. 12. 15.",
+        title: "국동지역아동센터 홈페이지 & 블로그 새 단장 안내",
+        body: "안녕하세요, 천개의 별들이 꿈꾸는 국동지역아동센터입니다.\n\n학부모님과 후원자분들께서 센터의 소식과 운영 안내를 한눈에 보실 수 있도록 새 로고와 함께 홈페이지와 네이버 블로그(blog.naver.com/kkookdong)를 새롭게 단장했습니다.\n\n앞으로 아이들의 소중한 일상과 프로그램 진행 상황을 꾸준히 나누겠습니다. 따뜻한 관심과 응원 부탁드립니다."
+      },
+      {
+        cat: "프로그램",
+        date: "2026. 12.",
+        title: "2026년 학습·문화·돌봄 프로그램 운영 현황",
+        body: "국동지역아동센터는 45~51명의 아이들이 방과 후 안전하게 배우고 성장할 수 있도록 다양한 지원사업을 운영하고 있습니다.\n\n• 학습·독서: KB라스쿨 중등 4기, 캠코 독서프로그램, 기초학습 지도\n• 문화·체험: CJ도너스캠프 꿈키움 문화다양성 교실, 국악동행, 찾아가는 꿈찾기\n• 과학·돌봄: Hi과학교실, 복권기금 야간보호사업, 균형 잡힌 급·간식 지원\n\n각 프로그램 진행 소식은 이 게시판을 통해 계속 업데이트됩니다."
+      },
+      {
+        cat: "후원·나눔",
+        date: "2026. 12. 24.",
+        title: "온기(ON:GI)로 간편하게 후원해 주세요",
+        body: "센터 아이들의 방과 후 배움과 건강한 성장을 위해 정기·일시 후원 및 물품·재능기부 참여를 기다립니다.\n\n• 카드·간편결제 후원(온기): https://qr.ongi.site/qr/UeykF98N5tE7RFY3\n  (홈페이지 맨 위 배너의 QR 코드를 스캔하셔도 됩니다.)\n• 후원 계좌: NH농협은행 351-1386-2849-43 (예금주: 국동지역아동센터)\n• 기부금 영수증: 061-643-5553 또는 gukdong365@gmail.com 으로 성함·연락처·발급 정보를 보내주시면 연말정산/법인세 공제용 영수증을 발행해 드립니다."
+      }
+    ];
+
+    function filterNews(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".news-card").forEach(card => {
+        card.style.display = (cat === "전체" || card.dataset.cat === cat) ? "" : "none";
+      });
+    }
+
+    function openPost(idx) {
+      const p = POSTS[idx];
+      if (!p) return;
+      document.getElementById("modal-cat").textContent = p.cat;
+      document.getElementById("modal-date").textContent = p.date;
+      document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-img").style.display = "none";
+      document.getElementById("modal-body").textContent = p.body;
+      document.getElementById("post-modal").classList.add("open");
+    }
+
+    const GALLERY_PHOTOS = [
+      { src: "photos/hiscience.jpg", title: "활짝 웃는 Hi과학교실", sub: "2026. 09. · 즐거운 실험 시간", cat: "happy" },
+      { src: "photos/happy-library.jpg", title: "캠코브러리에서 책 읽는 시간", sub: "2층 작은도서관 · 행복한 독서", cat: "happy" },
+      { src: "photos/summer2.jpg", title: "시원한 여름캠프 물놀이", sub: "2026. 08. · 야외 수영장", cat: "camp" },
+      { src: "photos/choir.jpg", title: "보듬동행합창단 발표회", sub: "2026. 12. · 힘찬 무대", cat: "art" },
+      { src: "photos/citycamp.jpg", title: "어촌 어린이 도시체험 캠프", sub: "2026. 11. · 서울·수도권", cat: "camp" },
+      { src: "photos/stepcamp.jpg", title: "한걸음캠프 단체사진", sub: "2026. 10. · 유월드·루지", cat: "camp" },
+      { src: "photos/science.jpg", title: "생활과학교실 탐구 수업", sub: "2026. 07. · 창의 실험", cat: "happy" },
+      { src: "photos/gugak.jpg", title: "찾아가는 국악동행 발표회", sub: "2026. 11. · 전통 가락", cat: "art" },
+      { src: "photos/ailiteracy.jpg", title: "AI 리터러시 디지털 배움", sub: "2026. 10. · 태블릿 수업", cat: "happy" },
+      { src: "photos/sportsday.jpg", title: "신나는 한마음체육대회", sub: "2026. 09. · 지역아동센터 연합", cat: "camp" },
+      { src: "photos/chick.jpg", title: "꼼지락교실 병아리 관찰", sub: "2026. 10. · 생태 체험", cat: "art" },
+      { src: "photos/expo.jpg", title: "여수세계섬박람회 나들이", sub: "2026. 10. · 현장 체험", cat: "camp" },
+      { src: "photos/udada.jpg", title: "우다다 1:1 맞춤 학습", sub: "2026. 09. · 다문화 아동 지원", cat: "happy" },
+      { src: "photos/summercamp.jpg", title: "여름캠프 야외 바베큐", sub: "2026. 08. · 함께 먹는 저녁", cat: "camp" },
+      { src: "photos/roller.jpg", title: "롤러장 & 볼링장 체험", sub: "2026. 01. · 겨울방학 나들이", cat: "camp" },
+      { src: "photos/economy.jpg", title: "찾아가는 경제교실", sub: "2026. 10. · 모둠 경제 활동", cat: "happy" },
+      { src: "photos/diversity.jpg", title: "문화다양성 교실", sub: "2026. 09. · 도서관 모둠 수업", cat: "happy" },
+      { src: "photos/reading2.jpg", title: "즐거운 노래와 독서 활동", sub: "2026. 11. · 센터 내 프로그램", cat: "art" },
+      { src: "photos/reading.jpg", title: "캠코 독서 · 음악 프로그램", sub: "2026. 11. · 센터 학습실", cat: "art" },
+      { src: "photos/kkumjirak.jpg", title: "토끼쌤의 꼼지락교실", sub: "2026. 10. · 센터 내 활동", cat: "art" },
+      { src: "photos/step2.jpg", title: "공룡테마파크 앞 나들이", sub: "2026. 10. · 한걸음캠프", cat: "camp" },
+      { src: "photos/expo2.jpg", title: "바닷속 신비 전시 관람", sub: "2026. 10. · 여수섬박람회", cat: "camp" },
+      { src: "photos/movie1.jpg", title: "함께 본 영화 관람", sub: "2026. 10. · 포가든아일랜드", cat: "art" },
+      { src: "photos/movie2.jpg", title: "극장 나들이 (스파이더맨)", sub: "2026. 09. · 문화 체험", cat: "art" },
+      { src: "photos/hangul.jpg", title: "유월드 체험학습 단체컷", sub: "2026. 10. · 복권기금 캠프", cat: "camp" }
+    ];
+
+    let galleryCat = "all";
+    let galleryExpanded = false;
+    let currentPhotoList = GALLERY_PHOTOS;
+    let currentPhotoIdx = -1;
+
+    function renderGallery() {
+      const grid = document.getElementById("gallery-grid");
+      if (!grid) return;
+      const filtered = GALLERY_PHOTOS.filter(p => galleryCat === "all" || p.cat === galleryCat);
+      currentPhotoList = filtered;
+      const showLimit = galleryExpanded ? filtered.length : 4;
+      const visible = filtered.slice(0, showLimit);
+      grid.innerHTML = visible.map((p, idx) => `
+        <button class="gallery-card" type="button" onclick="openGalleryIndex(${idx})">
+          <img src="${p.src}" alt="${p.title}" loading="lazy" />
+          <div class="gallery-cap">${p.title}<span class="gallery-sub">${p.sub}</span></div>
+        </button>
+      `).join("");
+      const moreBtn = document.getElementById("gallery-more-btn");
+      if (moreBtn) {
+        if (filtered.length <= 12) {
+          moreBtn.style.display = "none";
+        } else {
+          moreBtn.style.display = "inline-flex";
+          moreBtn.textContent = galleryExpanded ? "▲ 사진 접기" : `📸 사진 더보기 (전체 ${filtered.length}장)`;
+        }
+      }
+    }
+
+    function filterGallery(cat, btn) {
+      galleryCat = cat;
+      galleryExpanded = false;
+      document.querySelectorAll('#gallery .filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderGallery();
+    }
+
+    function toggleGalleryMore() {
+      galleryExpanded = !galleryExpanded;
+      renderGallery();
+    }
+
+    function openGalleryIndex(idx) {
+      currentPhotoIdx = idx;
+      const p = currentPhotoList[idx];
+      if (!p) return;
+      document.getElementById("modal-cat").textContent = "활동 갤러리";
+      document.getElementById("modal-date").textContent = p.sub;
+      document.getElementById("modal-title").textContent = p.title;
+      const img = document.getElementById("modal-img");
+      img.src = p.src;
+      img.alt = p.title;
+      img.style.display = "block";
+      document.getElementById("modal-body").textContent = "";
+      document.getElementById("gallery-nav").classList.add("show");
+      document.getElementById("gallery-counter").textContent = `${idx + 1} / ${currentPhotoList.length}`;
+      document.getElementById("post-modal").classList.add("open");
+    }
+
+    function stepPhoto(delta) {
+      if (!currentPhotoList.length || currentPhotoIdx < 0) return;
+      const next = (currentPhotoIdx + delta + currentPhotoList.length) % currentPhotoList.length;
+      openGalleryIndex(next);
+    }
+
+    function filterPrograms(cat, btn) {
+      document.querySelectorAll('#programs .filter-btn').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#prog-grid .prog-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+
+    function openPhoto(src, title, desc) {
+      currentPhotoIdx = -1;
+      document.getElementById("gallery-nav").classList.remove("show");
+      document.getElementById("modal-cat").textContent = "센터 공간";
+      document.getElementById("modal-date").textContent = desc;
+      document.getElementById("modal-title").textContent = title;
+      const img = document.getElementById("modal-img");
+      img.src = src;
+      img.alt = title;
+      img.style.display = "block";
+      document.getElementById("modal-body").textContent = "";
+      document.getElementById("post-modal").classList.add("open");
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === "post-modal") {
+        document.getElementById("post-modal").classList.remove("open");
+        document.getElementById("gallery-nav").classList.remove("show");
+      }
+    }
+
+    function parseCsvRows(text) {
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"' && text[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cur);
+            cur = "";
+          } else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && text[i + 1] === '\n') i++;
+            row.push(cur);
+            if (row.some(cell => cell.trim() !== "")) rows.push(row);
+            row = [];
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+      }
+      row.push(cur);
+      if (row.some(cell => cell.trim() !== "")) rows.push(row);
+      return rows;
+    }
+
+    async function loadGuestbook(manual) {
+      const grid = document.getElementById("guestbook-grid");
+      if (!grid) return;
+      const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQnir2uhusfnBUqMk6ilm6oP2VEyBAgVySOuCjOO9UmDR5TFcFTms8vfKPSbjMNMX-a-duScj7b8Pco/pub?output=csv&t=" + Date.now();
+      try {
+        const res = await fetch(csvUrl);
+        if (!res.ok) return;
+        const text = await res.text();
+        const rows = parseCsvRows(text).slice(1).filter(r => (r[2] || "").trim() !== "").reverse();
+        if (!rows.length) return;
+        grid.innerHTML = "";
+        rows.slice(0, 30).forEach(r => {
+          const card = document.createElement("div");
+          card.className = "memo-card";
+          const p = document.createElement("p");
+          p.className = "memo-msg";
+          p.textContent = (r[2] || "").trim();
+          const meta = document.createElement("div");
+          meta.className = "memo-meta";
+          const author = document.createElement("span");
+          author.className = "memo-author";
+          author.textContent = (r[1] || "").trim() || "익명의 별";
+          const date = document.createElement("span");
+          date.textContent = (r[0] || "").split("오")[0].trim();
+          meta.appendChild(author);
+          meta.appendChild(date);
+          card.appendChild(p);
+          card.appendChild(meta);
+          grid.appendChild(card);
+        });
+      } catch (e) {
+        if (manual) showToast("새 글은 gdcc.kr 웹페이지에서 바로 불러옵니다.");
+      }
+    }
+
+    loadGuestbook(false);
+    renderGallery();
+  </script>
+<div id="music-box" style="position:fixed;right:16px;bottom:16px;z-index:999;">
+  <audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
+  <button id="music-toggle-btn" type="button" onclick="var a=document.getElementById('bgm');if(a.paused){a.play();this.textContent='⏸ 일시정지';}else{a.pause();this.textContent='🎵 국동 OST';}" style="background:#1e3a5f;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-size:0.85rem;font-weight:700;box-shadow:0 4px 18px rgba(20,30,60,0.22);cursor:pointer">🎵 국동 OST</button>
+</div>
+  <script>
+    // 홈페이지(gdcc.kr)에서는 웹 전용 요소만, 미니앱 화면에서는 앱 전용 요소만 보이도록 정리합니다.
+    (function () {
+      var host = location.hostname || "";
+      var onSite = host === "gdcc.kr" || host === "www.gdcc.kr" || host.slice(-10) === ".github.io";
+      var hide = onSite ? "[data-app-only]" : "[data-web-only]";
+      document.querySelectorAll(hide).forEach(function (el) { el.remove(); });
+    })();
+  </script>
+</body>
+</html>
