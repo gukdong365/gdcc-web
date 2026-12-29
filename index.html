@@ -1031,7 +1031,7 @@
       <a href="#spaces" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">센터 공간</a>
       <a href="#notice" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">공지사항</a>
       <a href="#weekly" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">이번 주 일정</a>
-      <a href="#menu" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">오늘의 급식</a>
+      <a href="#menu" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">이번 주 급식</a>
       <a href="#news" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">센터 소식</a>
       <a href="#gallery" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">갤러리</a>
       <a href="#programs" style="flex:0 0 auto; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,0.07); color:#FAF6EE; font-weight:600; text-decoration:none; font-size:0.72rem;">프로그램</a>
@@ -1098,8 +1098,8 @@
           </p>
         </div>
         <div class="card" style="text-align:center; padding:24px 20px;">
-          <div style="font-size:0.82rem; letter-spacing:0.12em; color:var(--gold); font-weight:700; margin-bottom:8px;">✨ 오늘의 한마디</div>
-          <div id="quote-date" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">2026년 12월 30일 수요일</div>
+          <div style="font-size:0.82rem; letter-spacing:0.12em; color:var(--gold); font-weight:700; margin-bottom:8px;">✨ 이번 주 한마디</div>
+          <div id="quote-date" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">2026년 12월 28일 ~ 2027년 1월 1일</div>
           <p id="quote-text" style="margin:0; font-size:1.12rem; line-height:1.7; font-weight:600;">사랑의 먼 길을 가려면<br>작은 기쁨들과 친해야 하네</p>
           <p id="quote-source" style="margin:10px 0 0; color:var(--text-muted); font-size:0.88rem;">— 이해인, 「작은 기쁨」</p>
         </div>
@@ -1306,14 +1306,20 @@
     
 <section class="section" id="menu">
       <div class="section-head">
-        <h2>오늘의 급식</h2>
-        <span class="section-sub">12월 30일 수요일</span>
+        <h2>이번 주 급식</h2>
+        <span class="section-sub">12월 28일 ~ 1월 1일 · 월~금</span>
       </div>
-      <div class="donate-card" style="font-size:0.95rem; line-height:1.8;">
-        <p style="margin:0 0 8px;"><strong>오후간식</strong> 딸기</p>
-        <p style="margin:0;"><strong>저녁</strong> 잡곡밥, 쑥갓어묵국, 순살닭갈비, 콩나물무침, 배추김치</p>
+      <div class="donate-card" style="font-size:0.95rem; line-height:1.7;">
+         class="menu-day" data-date="2026-12-28" style="padding:10px 12px; border-radius:12px; margin-bottom:8px; background:rgba(127,127,127,0.07);"><strong>월 12/28</strong><br><span>오후간식 찐밤/우유</span><br><span>저녁 현미밥, 시래기된장국, 돼지고기단호박찜, 잔멸치볶음, 배추김치</span></div>
+         class="menu-day" data-date="2026-12-29" style="padding:10px 12px; border-radius:12px; margin-bottom:8px; background:rgba(127,127,127,0.07);"><strong>화 12/29</strong><br><span>오후간식 호빵</span><br><span>저녁 흑미밥, 김칫국, 고등어카레구이, 감자베이컨볶음, 깍두기</span></div>
+         class="menu-day" data-date="2026-12-30" style="padding:10px 12px; border-radius:12px; margin-bottom:8px; background:rgba(127,127,127,0.07);"><strong>수 12/30</strong><br><span>오후간식 딸기</span><br><span>저녁 잡곡밥, 쑥갓어묵국, 순살닭갈비, 콩나물무침, 배추김치</span></div>
+         class="menu-day" data-date="2026-12-31" style="padding:10px 12px; border-radius:12px; margin-bottom:8px; background:rgba(127,127,127,0.07);"><strong>목 12/31</strong><br><span>오후간식 오렌지</span><br><span>저녁 마파두부덮밥, 숭늉, 후르츠탕수육, 배추김치</span></div>
+         class="menu-day" data-date="2027-01-01" style="padding:10px 12px; border-radius:12px; margin-bottom:8px; background:rgba(127,127,127,0.07);"><strong>금 1/1</strong><br><span>새해 첫날 · 급식이 없습니다</span></div>
         <p style="margin:12px 0 0; font-size:0.85rem; color:var(--text-muted);">여수시어린이·사회복지 급식관리지원센터 식단 기준이며, 식자재 수급에 따라 동일 식품군 안에서 변경될 수 있습니다. 알레르기 특이사항은 센터로 알려 주세요.</p>
       </div>
+<script>
+(function(){var n=new Date();var s=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");document.querySelectorAll(".menu-day").forEach(function(el){if(el.dataset.date===s){el.style.background="rgba(212,175,55,0.16)";el.style.border="1px solid var(--gold)";var b=document.createElement("span");b.textContent=" 오늘";b.style.cssText="color:var(--gold);font-weight:700;";el.querySelector("strong").after(b);}});})();
+</script>
     </section>
     <section class="section" id="news">
       <div class="section-head">
